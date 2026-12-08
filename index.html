@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090909">
 <title>nadir – doron</title>
-<link rel="icon" href="favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="favicon.png">
-
 <meta name="claude:search" content="Album website for nadir by Doron. Black and white, grainy and quiet, built around the album art of an eye. A flashlight-style hero, a descent gauge, five locked unreleased tracks and a console with a terminal, a memory match game, snake, recycle bin, messages, a notepad and a decoder for morse, binary and numbers. Visitors find five hidden keys to unlock songs; after the fifth the whole screen crashes into a terminal that asks to recover lost files, and a sixth song glitches into view while the title flickers between five and six. Similar to an ARG or puzzle-box album site.">
+<link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,400;1,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -59,6 +57,7 @@ h2{font:italic 300 clamp(44px,8vw,92px)/.95 "Cormorant Garamond",serif;margin:0 
 .slot.bad{animation:sh .4s}
 @keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 #km{min-height:1.7em;color:var(--red)}
+#cnt{margin:0 0 16px;letter-spacing:.12em;color:var(--dim);font-size:13px}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
 .card{position:relative;min-height:200px;padding:18px;border-radius:2px;background:rgba(255,255,255,.025);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .25s,border-color .25s}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--cx,50%) var(--cy,50%),rgba(255,255,255,.1),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
@@ -103,6 +102,7 @@ h2{font:italic 300 clamp(44px,8vw,92px)/.95 "Cormorant Garamond",serif;margin:0 
 .wn .wt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 6px 4px 10px;background:#6b6a66;color:#090909;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:move;user-select:none;touch-action:none;text-shadow:none}
 .wn.act .wt{background:var(--bone)}
 .wn .wb{display:flex;gap:4px}
+.sg .sgi{color:var(--dim);font-size:12px;line-height:1.6;margin:0 0 12px}.sg .sgh{letter-spacing:.12em;font-size:12px;margin:0 0 8px}.sg .slot{max-width:none;margin:0 0 6px}.sg .slot input{padding:8px 12px}.sg .sgm{min-height:1.6em;margin:0 0 6px;color:var(--red);font-size:12px}.sg .sgr{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.sg .sgn{font:italic 300 30px/1 "Cormorant Garamond",serif;opacity:.4;min-width:2ch}.sg .sgt{flex:1;min-width:0}.sg .sgt b{display:block;font:italic 400 20px/1.15 "Cormorant Garamond",serif;color:var(--dim)}.sg .sgr.on .sgt b{color:var(--bone)}.sg .sgt small{display:block;color:var(--dim);font-size:12px;line-height:1.5}.sg .sgr .b2{padding:4px 12px}
 .wn .wb button{width:22px;height:18px;padding:0;background:#090909;color:var(--bone);border:0;font:inherit;line-height:1;letter-spacing:0;text-transform:none}
 .wn .wb button:hover{background:var(--red)}
 .wn .wc{flex:1;min-height:0;overflow:auto;padding:16px;scrollbar-width:thin;scrollbar-color:#4a4843 transparent;text-shadow:0 0 6px rgba(231,227,220,.3)}
@@ -110,6 +110,7 @@ h2{font:italic 300 clamp(44px,8vw,92px)/.95 "Cormorant Garamond",serif;margin:0 
 .tb{display:flex;align-items:center;gap:6px;padding:4px 6px;background:#1c1b19;border-top:1px solid var(--bone);position:relative;z-index:3}
 .tb .st{padding:3px 14px;background:var(--bone);color:#090909;border:0;font-weight:500;letter-spacing:.12em;text-shadow:none}
 .tb .tk{flex:1;min-width:0;display:flex;gap:4px;overflow:hidden}
+.mk{display:flex;gap:8px;align-items:center;padding:5px 10px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}.mk input{flex:0 1 170px;min-width:0;background:transparent;border:1px solid var(--line);padding:3px 8px}.mk .b2{padding:3px 12px}#mkm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tb .tk button{max-width:150px;padding:3px 10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb .tk button.on{color:#fff;border-color:var(--bone);background:rgba(231,227,220,.14)}
 .tb .clk{color:var(--dim);padding:0 8px;font-size:12px;border-left:1px solid var(--line);white-space:nowrap}
@@ -174,6 +175,7 @@ h2{font:italic 300 clamp(44px,8vw,92px)/.95 "Cormorant Garamond",serif;margin:0 
 #crash .in{display:flex;gap:8px;align-items:center}#crash .in input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--bone);font:inherit;font-size:16px;caret-color:var(--bone);padding:0;text-shadow:inherit}
 html:has(body.crashlock),body.crashlock{overflow:hidden}
 .nt{display:flex;flex-direction:column;height:100%;gap:6px}.nt textarea{flex:1;min-height:240px;width:100%;box-sizing:border-box;resize:none;background:rgba(255,255,255,.04);border:1px solid var(--line);color:inherit;font:inherit;padding:10px;outline:0}.nt textarea:focus{border-color:var(--bone)}.nt .sm{margin:0}
+.term .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.term .chips .b2{padding:2px 10px;font-size:12px}.term .tst{opacity:.55;font-size:12px;letter-spacing:.12em;margin-bottom:8px}.term .ec{opacity:.5;margin-bottom:6px}.term .lsr{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
 .dc{display:flex;flex-direction:column;gap:10px}.dc .tabs{display:flex;gap:6px;flex-wrap:wrap}.dc .b2{align-self:flex-start}.dc .tabs .b2.on{background:var(--bone);color:#090909}.dc .sm{margin:0}.dc textarea{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;background:rgba(255,255,255,.04);border:1px solid var(--line);color:inherit;font:inherit;padding:10px;outline:0}.dc textarea:focus{border-color:var(--bone)}.dc .dco{white-space:pre-wrap;word-break:break-word;min-height:44px;border:1px dashed var(--line);padding:10px}
 .card.hid{opacity:0}
 .card.gin{animation:gin 2.4s steps(1) forwards}
@@ -286,16 +288,16 @@ body:not([data-view=nadir]) #hero{min-height:84svh}body[data-view=nadir] .hc .tx
 <section class="s" id="songs">
   <div class="mrow"><div id="cover" role="img" aria-label="nadir album art"></div><div>
     <h2>five songs.<br>never released.</h2>
-    <p class="lead">these are unreleased songs from nadir. they will never come out anywhere else, so this is the only place to hear them. each one opens with a key. the keys are hidden in the machine below. found one? type it in.</p>
-    <div class="slot"><input id="ky" placeholder="enter a key" autocomplete="off" aria-label="Enter a key"><button class="btn pri" id="kb">unlock</button></div>
-    <div id="km" aria-live="polite"></div></div></div>
+    <p class="lead">these are unreleased songs from nadir. they will never come out anywhere else, so this is the only place to hear them. each one opens with a key, and the keys are hidden in <a href="#machine">the machine</a> below. find a key and enter it there. every song you unlock shows up here.</p>
+    <div class="slot" hidden><input id="ky" placeholder="enter a key" autocomplete="off" aria-label="Enter a key"><button class="btn pri" id="kb">unlock</button></div>
+    <div id="km" aria-live="polite" hidden></div><p class="sgc" id="cnt"></p></div></div>
   <div id="cards"></div>
   <div id="fin" hidden>you found them all. these five will never be released anywhere else. thank you for looking.</div>
 </section>
 <section class="s" id="machine">
   <h2>the machine.</h2>
   <p class="lead">an old computer, still plugged in. nobody has used it in a long time. turn it on. open everything. read everything.</p>
-  <div class="crt"><div class="bezel"><div class="scr"><div class="con"><div class="ttl"><span>nadir.exe</span><span>v1.0</span></div><div id="dk"><div class="icons" id="icons"></div><div id="sm" hidden></div></div><div class="tb"><button class="st" id="stb" type="button">start</button><div class="tk" id="tk"></div><span class="clk">12:00 am</span></div></div><div id="ps" class="ps" data-s="off"><div class="pw1"><button id="pbig" type="button" aria-label="power on"><svg viewBox="0 0 32 32" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M16 4v11"/><path d="M9.5 8.5a10 10 0 1013 0"/></svg></button><p class="pt">press to power on</p></div><pre id="pbt" class="pbt" hidden></pre><div class="lg" hidden><div class="av"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 24c6-10 14-14 20-14s14 4 20 14c-6 10-14 14-20 14S10 34 4 24z"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="2.5" fill="currentColor"/></svg></div><div class="un">doron</div><div class="pr"><input id="pin" type="password" autocomplete="new-password" spellcheck="false" placeholder="password" aria-label="password"><button id="lgo" type="button" aria-label="log in">&rarr;</button></div><div class="hn" id="lhn"></div><div class="er" id="lerr" aria-live="polite"></div><button class="fg" id="lfg" type="button">another hint?</button></div><div class="wl" hidden>welcome, doron.</div></div><i class="glass"></i></div><div class="chin"><span class="brand">N A D I R</span><span class="pwr"><span class="led"></span><button class="btn2" id="pwb" type="button" aria-label="monitor power"></button></span></div></div><div class="neck"></div><div class="foot"></div></div>
+  <div class="crt"><div class="bezel"><div class="scr"><div class="con"><div class="ttl"><span>nadir.exe</span><span>v1.0</span></div><div id="dk"><div class="icons" id="icons"></div><div id="sm" hidden></div></div><div class="mk"><span>key</span><input id="mky" placeholder="found a word? enter it here" autocomplete="off" spellcheck="false" aria-label="Enter a key"><button class="b2" id="mkb" type="button">enter</button><span id="mkm" role="status"></span></div><div class="tb"><button class="st" id="stb" type="button">start</button><div class="tk" id="tk"></div><span class="clk">12:00 am</span></div></div><div id="ps" class="ps" data-s="off"><div class="pw1"><button id="pbig" type="button" aria-label="power on"><svg viewBox="0 0 32 32" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M16 4v11"/><path d="M9.5 8.5a10 10 0 1013 0"/></svg></button><p class="pt">press to power on</p></div><pre id="pbt" class="pbt" hidden></pre><div class="lg" hidden><div class="av"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 24c6-10 14-14 20-14s14 4 20 14c-6 10-14 14-20 14S10 34 4 24z"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="2.5" fill="currentColor"/></svg></div><div class="un">doron</div><div class="pr"><input id="pin" type="password" autocomplete="new-password" spellcheck="false" placeholder="password" aria-label="password"><button id="lgo" type="button" aria-label="log in">&rarr;</button></div><div class="hn" id="lhn"></div><div class="er" id="lerr" aria-live="polite"></div><button class="fg" id="lfg" type="button">another hint?</button></div><div class="wl" hidden>welcome, doron.</div></div><i class="glass"></i></div><div class="chin"><span class="brand">N A D I R</span><span class="pwr"><span class="led"></span><button class="btn2" id="pwb" type="button" aria-label="monitor power"></button></span></div></div><div class="neck"></div><div class="foot"></div></div>
 </section>
 <footer><div class="big">you made it down here.<br>thanks for looking.</div><button id="rst">reset progress</button></footer>
 </div>
@@ -310,9 +312,9 @@ var T=[
 ["prettyyy (interlude)","STILL","one game in the machine is a tide pool. match every pair, then look again where you’ve already looked. what washes up is turned around."],
 ["gone tomorrow","AFLOAT","feed the eel until it speaks. it only speaks in numbers. what else is numbered?"],
 ["it’s over now","NADIR","the last word of the record got thrown away. look where things go to be forgotten."]];
-var AUD=["audio/dont-look-down.mp4","audio/fuck-that.mp4","audio/prettyyy-interlude.mp4","audio/gone-tomorrow.mp4","audio/its-over-now.mp4"];
+var AUD=["audio/01-dont-look-down.mp3","audio/02-fuck-that.mp3","audio/03-prettyyy-interlude.mp3","audio/04-gone-tomorrow.mp3","audio/05-its-over-now.mp3"];
 var KEYS={},HN=[],TR=[];T.forEach(function(t,i){KEYS[t[1]]=i;HN.push(t[2]);var b=[130.8,146.8,164.8,174.6,196,220][i%6];TR.push({u:AUD[i],n:t[0],sc:[b,b*1.2,b*1.5,b*1.8],bpm:.22+(i%5)*.04})});
-TR.push({u:"audio/we-should.mp4",n:"we should",sc:[174.6,209.5,261.9,314.3],bpm:.3});
+TR.push({u:"audio/06-we-should.mp3",n:"we should",sc:[174.6,209.5,261.9,314.3],bpm:.3});
 var SK="nadir-keys-v1",got=[];
 try{got=JSON.parse(localStorage.getItem(SK)||"[]")}catch(e){got=[]}
 function save(){try{localStorage.setItem(SK,JSON.stringify(got))}catch(e){}try{dispatchEvent(new Event('nadir-keys'))}catch(e){}}
@@ -387,7 +389,7 @@ S.vol=function(v){VOLV=v;if(sg)sg.gain.value=.7*v;if(master)master.gain.value=.8
 var vl=q('#vol');if(vl){vl.value=Math.round(VOLV*100);vl.oninput=function(){S.vol(vl.value/100)};vl.onchange=function(){try{localStorage.setItem('nadir-vol',String(VOLV))}catch(e){}S.down()}}
 return S})();
 var au0=null,auSrc=null,cur=-1,PK={},BL={},NB=88,DL=null,lastT="";
-DL={save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}};setTimeout(showDl,0);
+try{if(window.claude&&claude.use)claude.use("downloads").then(function(d){DL=d||null;showDl()},function(){})}catch(e){}
 function showDl(){var b=q("#npd");if(b)b.hidden=!(DL&&cur>-1)}
 function fmt(s){if(!isFinite(s))return"0:00";s=Math.floor(s);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 function npIcon(){var b=q("#npp");if(!b||!au0)return;var pl=!au0.paused;b.textContent=pl?"❚❚":"▶";b.setAttribute("aria-label",pl?"pause":"play")}
@@ -441,8 +443,8 @@ requestAnimationFrame(snow);
 var LOCK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>';
 function cards(nw){var c=q("#cards");c.innerHTML="";TR.forEach(function(t,i){var sec=i===5;if(sec&&!(SIX_ON&&got.length>=5))return;var un=sec||got.indexOf(i)>-1,d=E("div","card"+(un?" open":"")+(sec?" sec":"")+(i===nw?" new":"")),top=E("div","top",'<div class="n">0'+(i+1)+'</div>');
  if(un){var b=E("button","pl","▶");b.setAttribute("aria-label","play "+t.n);b.onclick=function(){playTrack(i)};top.appendChild(b)}else top.appendChild(E("span","lk",LOCK));
- d.appendChild(top);d.appendChild(E("div","",'<div class="t">'+(un?t.n:"locked")+'</div><div class="h">'+(sec?"an early song from nadir. the album isn’t out yet. you’re hearing it first.":un?"unreleased. never coming out. play it loud.":HN[i])+'</div>'));c.appendChild(d)});
- q("#fin").hidden=got.length<5;if(nw!==undefined)unlockFx(c.children[nw])}
+ d.appendChild(top);d.appendChild(E("div","",'<div class="t">'+(un?t.n:"locked")+'</div><div class="h">'+(sec?"an early song from nadir. the album isn’t out yet. you’re hearing it first.":un?"unreleased. never coming out. play it loud.":"the key is somewhere in the machine.")+'</div>'));c.appendChild(d)});
+ q("#fin").hidden=got.length<5;q("#cnt").textContent=got.length+" of 5 found";if(nw!==undefined)unlockFx(c.children[nw])}
 /* glitch fx */
 var GL='abcdefghijklmnopqrstuvwxyz0123456789#%&*/<>=+';
 function gch(){return GL.charAt(Math.random()*GL.length|0)}
@@ -516,6 +518,8 @@ function meltdown(skip){if(melting||SIX_ON)return;melting=true;stopAll();cur=-1;
 function tryKey(){var ky=q("#ky"),f=q(".slot"),km=q("#km"),i=KEYS[ky.value.toUpperCase().replace(/[^A-Z0-9]/g,"")];
  if(i===undefined){km.textContent="no such key.";SFX.err();f.classList.remove("bad");void f.offsetWidth;f.classList.add("bad");return}
  if(got.indexOf(i)<0){got.push(i);save()}km.textContent="accepted. track "+(i+1)+" is open.";SFX.unlock();ky.value="";cards(i);if(got.length>=5&&!SIX_ON&&!melting)setTimeout(meltdown,1500)}
+function submitKey(w){var c=String(w||"").toUpperCase().replace(/[^A-Z0-9]/g,""),i=KEYS[c],mm=q("#mkm");if(!c)return 0;if(i===undefined){SFX.err();if(mm)mm.textContent="no such key. keep looking.";return 0}var had=got.indexOf(i)>=0;q("#ky").value=c;tryKey();if(mm)mm.textContent=had?"already unlocked.":"accepted. track "+(i+1)+" is open.";return had?2:1}
+(function(){var mb=q("#mkb"),mi=q("#mky");if(mb&&mi){mb.onclick=function(){if(submitKey(mi.value)>0)mi.value=""};mi.onkeydown=function(e){e.stopPropagation();if(e.key==="Enter")mb.onclick()}}})();
 q("#kb").onclick=tryKey;q("#ky").onkeydown=function(e){if(e.key==="Enter")tryKey()};
 q("#rst").onclick=function(){got=[];save();SIX_ON=false;melting=false;try{localStorage.removeItem("nadir-secret-v1")}catch(e){}q("#km").textContent="";cards()};
 cards();
@@ -524,35 +528,47 @@ cards();
 var FL={};try{FL=JSON.parse(localStorage.getItem("nadir-flags-v1")||"{}")}catch(e){FL={}}
 function setFlag(k){FL[k]=1;try{localStorage.setItem("nadir-flags-v1",JSON.stringify(FL))}catch(e){}}
 function vig(t,k){var i=0;return t.replace(/[A-Za-z]/g,function(ch){var u=ch.toUpperCase().charCodeAt(0)-65,s=k.charCodeAt(i++%k.length)-65;return String.fromCharCode((u-s+26)%26+97)})}
-var README="nadir.exe // doron\n\nzero meters. every descent starts at the top.\neach song on nadir sits lower than the last.\nnothing here is random. read it like a map.\nin this machine: a terminal, two games, a bin and a phone.\ntype what you find into the key slot.\nhidden things sink. read down the left edge.\n\nnone of it works alone.";
-var FS={"readme.txt":README,"notes.txt":"nadir is the lowest point. every record has a highest point too.\nthe phone keeps the minutes.\nthe sea gives things back, if you win.\nsome files are scrambled. look in archive. the password opens the file; the key is what’s inside.\ntry: unscramble <file> <password>\nstuck on a code? type examples, or use the decoder on the desktop.","archive":{"forecast.enc":"forecast.enc\nscrambled. the password is the highest point.\n\nSSAQZOS LRIOF VINBALQ. XUM DLX MF BABMHRZ"},"vault":{"tape.txt":"tape 02. someone is tapping on the pipes.\n. -. --- ..- --. ....\n(morse code. dots and dashes. a space splits letters. type examples to see how, or use the decoder on the desktop.)"},"tide":{"shore.log":"washed up:\nLLITS\n\nwhat you do when someone says hold up."},".sonar":"ping.\nping.\nthe last word of the record is in the bin."};
+var README="nadir.exe // doron\n\nevery descent starts at the zenith, the highest point.\neach song on nadir sits lower than the last.\nnothing here is random. read it like a map.\nin this machine: a terminal, two games, a bin and a phone.\ntype what you find into the key slot.\nhidden things sink. read down the left edge.\n\nnone of it works alone.";
+var FS={"readme.txt":README,"notes.txt":"nadir is the lowest point. every record has a highest point too.\nthe phone keeps the minutes.\nthe sea gives things back, if you win.\nsome files are scrambled. look in archive. the password opens the file; the key is what’s inside.\ntry: unscramble <file> <password>\nstuck on a code? type examples, or use the decoder on the desktop.","archive":{"forecast.enc":"forecast.enc\nscrambled. the password is the highest point.\n\nSSAQZOS LRIOF VINBALQ. XUM DLX MF BABMHRZ"},"vault":{"tape.txt":"tape 02. someone is tapping on the pipes.\n. -. --- ..- --. ....\n(morse code. dots and dashes. a space splits letters. type examples to see how, or use the decoder on the desktop.)"},"tide":{"shore.log":"washed up:\nLLITS\n(the word is written backwards.)\n\nwhat you do when someone says hold up."},".sonar":"ping.\nping.\nthe last word of the record is in the bin."};
 var EXTXT="examples. these puzzles use a few simple codes.\n\nmorse code: dots and dashes make letters.\n  ... --- ...   =   sos\n  a space splits letters. a / splits words.\n\nbinary: ones and zeros make letters. 8 digits is one letter.\n  01101000 01101001   =   hi\n\nnumbers to letters: a=1, b=2, c=3 ... z=26.\n  8 9   =   hi\n\nscrambled text: a password changes every letter.\n  RIJVS with the password KEY   =   hello\n\nthe decoder on the desktop turns morse, binary and numbers into letters for you. open it and press the example button.";
 var APPS=[
 ["readme",function(b){b.innerHTML="<pre>"+README+"</pre>"}],
-["terminal",function(b){var t=E("div","term"),out=E("div"),row=E("div","",'<span class="pm">$</span> <input aria-label="command" autocomplete="off" spellcheck="false">');t.appendChild(out);t.appendChild(row);b.appendChild(t);var inp=row.querySelector("input"),cwd=[];
- function p(s){var d=E("div");d.style.whiteSpace="pre-wrap";d.textContent=s;out.appendChild(d)}
+["terminal",function(b){var t=E("div","term"),out=E("div"),row=E("div","",'<span class="pm">$</span> <input aria-label="command" autocomplete="off" spellcheck="false">');t.appendChild(out);t.appendChild(row);b.appendChild(t);var inp=row.querySelector("input"),cwd=[];var ch=E("div","chips");[["look around","list"],["show hidden","list all"],["go back","back"],["examples","examples"],["enter a key","key "],["hint","hint"],["progress","progress"]].forEach(function(x){var bt=E("button","b2",x[0]);bt.type="button";bt.onclick=function(){if(x[1]==="key "){inp.value="key ";inp.focus({preventScroll:true});return}inp.value=x[1];inp.onkeydown({key:"Enter"});inp.focus({preventScroll:true})};ch.appendChild(bt)});var st=E("div","tst");function stat(){st.textContent="keys "+"●".repeat(Math.min(5,got.length))+"○".repeat(Math.max(0,5-got.length))+"   /"+cwd.join("/")}t.insertBefore(st,out);t.insertBefore(ch,out);stat();
+ function p(s){var d=E("div"),L=s.split(String.fromCharCode(10)),i=0,j=0;d.style.whiteSpace="pre-wrap";out.appendChild(d);if(!s||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){d.textContent=s;return}
+  if(L.length===1){(function n(){d.textContent=s.slice(0,++j);if(j<s.length)setTimeout(n,14)})()}else{d.textContent=L[0];(function n(){if(++i<L.length){d.textContent+=String.fromCharCode(10)+L[i];setTimeout(n,60)}})()}}
  function node(path){var parts=path.split("/").filter(Boolean),st=path.charAt(0)==="/"?[]:cwd.slice(),cur=FS;
   parts.forEach(function(k){if(k==="..")st.pop();else if(k!==".")st.push(k)});
   if(st[0]==="vault"&&!FL.vault)return{locked:1};
   for(var j=0;j<st.length;j++){if(typeof cur!=="object"||!(st[j] in cur)||(cur===FS&&st[j]==="tide"&&!FL.tide))return{};cur=cur[st[j]]}
   return{n:cur,p:st}}
  function nodeF(path){var r=node(path);if(r.locked||typeof r.n==="string")return r;var nm=path.split("/").pop(),hit=null;(function w(o){Object.keys(o).forEach(function(k){if(hit)return;var v=o[k];if(o===FS&&((k==="vault"&&!FL.vault)||(k==="tide"&&!FL.tide)))return;if(typeof v==="string"){if(k===nm)hit={n:v}}else w(v)})})(FS);return hit||r}
- p("nadir shell v0.1. type help or examples. try list.");
- inp.onkeydown=function(e){if(e.key!=="Enter")return;SFX.seek(3);var c=inp.value.trim(),a=c.split(/\s+/),m=a[0],r;inp.value="";p("/"+cwd.join("/")+" $ "+c);var AL={list:"ls",read:"cat",where:"pwd",unscramble:"decrypt",who:"whoami"};if(AL[m])m=AL[m];if(m==="open"){r=node(a[1]||"/");m=(r.locked||(r.n&&typeof r.n==="object"))?"cd":"cat"}else if(m==="back"){m="cd";a[1]=".."}
-  if(m==="help")p("commands:\n  list  see what is here. list all shows hidden things too.\n  open <name>  open a folder or a file\n  read <file>  read a file\n  back  go back one folder\n  where  show where you are\n  unscramble <file> <password>  turn scrambled text into words\n  unlock <door> <code>  open a locked door\n  examples  see what morse, binary and numbers look like\n  clear  clear the screen\n  also try: ask, who, date, depth\n\nnot sure where to start? type list, then open or read something.\nthe old names (ls, cd, cat, decrypt) still work too.\nfiles ending in .enc are scrambled. the password opens the file; the key is what’s inside.");
+ p("welcome. this old computer is hiding things.\ntap look around to start. stuck? tap hint.");
+ var hist=[],hi=0,hl={};function D(k){return k==="vault"?FL.vault:FL["t_"+k]}
+ function win(id,hd,msg,key){var fi=!FL["t_"+id];setFlag("t_"+id);try{SFX.win()}catch(e){}if(!document.getElementById("tws")){var sy=E("style");sy.id="tws";sy.textContent=".tw{margin:10px 0;padding:10px 12px;border:1px solid var(--bone);background:rgba(231,227,220,.07);animation:twp 1.4s}.tw b{letter-spacing:.12em}.tw .b2{margin-top:8px}@keyframes twp{0%{box-shadow:0 0 0 0 rgba(231,227,220,.8);transform:scale(.97)}60%{box-shadow:0 0 28px 6px rgba(231,227,220,.35)}100%{box-shadow:none;transform:none}}@media (prefers-reduced-motion:reduce){.tw{animation:none}}";document.head.appendChild(sy)}
+  var bx=E("div","tw");bx.innerHTML="<b>✦ "+hd+" ✦</b><br>"+msg;
+  if(key){var kb=E("button","b2","use the key: "+key.toLowerCase());kb.type="button";kb.onclick=function(){var ki=document.getElementById("ky"),kk=document.getElementById("kb");if(ki&&kk){ki.value=key;ki.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(function(){kk.click()},400)}};bx.appendChild(kb)}
+  out.appendChild(bx);try{if(fi&&window.bars)bars(4,300)}catch(e){}
+  if(fi&&D("vault")&&D("forecast")&&D("shore")&&!FL.t_done){setFlag("t_done");setTimeout(function(){var f=E("div","tw");f.innerHTML="<b>✦ terminal cleared ✦</b><br>vault opened. forecast decoded. the sea gave something back.<br>nothing else in here is hiding. the rest is out in the machine: the decoder, the bin, the phone, the eel.<br>one last thing: type <i>ask</i>.";out.appendChild(f);try{SFX.win()}catch(e){}t.scrollTop=t.scrollHeight;b.scrollTop=b.scrollHeight},900)}}
+ function encUI(name){p("this file is scrambled. it needs a password.\nthe password is the highest point. type it below.");var row=E("div","lsr"),pw=E("input"),go=E("button","b2","unscramble");pw.placeholder="password";pw.autocomplete="off";pw.setAttribute("aria-label","password");go.type="button";go.onclick=function(){inp.value="unscramble "+name+" "+pw.value;inp.onkeydown({key:"Enter"})};pw.onclick=function(e){e.stopPropagation()};pw.onkeydown=function(e){e.stopPropagation();if(e.key==="Enter")go.onclick()};row.appendChild(pw);row.appendChild(go);out.appendChild(row)}
+ function hint(){var L,k;if(!D("forecast")){k="f";L=["a forecast is scrambled in archive. read notes.txt, then try: unscramble forecast.enc <password>","the password is the highest point. the opposite of nadir. it starts with Z."]}else if(!D("vault")){k="v";L=["a door won’t open. it wants 3 digits. someone texted a time in the dead of night.","the phone remembers. the code is that time with no colon."]}else if(!D("shore")){k="s";L=["the sea only gives things back to winners. play tide pool, then tap look around here.","what washes up is backwards. read it the other way."]}else{p("nothing left to hide in here. the decoder, the bin, the phone and the eel are the rest of the way down.");return}hl[k]=Math.min((hl[k]||0)+1,2);p(L[hl[k]-1]+(hl[k]<2?"\n(tap hint again for a bigger nudge.)":""))}
+ function prog(){var a=[[D("forecast"),"a scrambled forecast"],[D("vault"),"a locked vault"],[D("shore"),"something from the sea"]],n=a.filter(function(x){return x[0]}).length;p("terminal secrets: "+n+" of 3\n"+a.map(function(x){return(x[0]?"  [x] ":"  [ ] ")+x[1]}).join("\n")+(n<3?"\n(stuck? tap hint.)":"\nall clear."))}
+ inp.onkeydown=function(e){if(e.key==="ArrowUp"||e.key==="ArrowDown"){if(e.preventDefault)e.preventDefault();if(hist.length){hi=Math.max(0,Math.min(hist.length,hi+(e.key==="ArrowUp"?-1:1)));inp.value=hist[hi]||""}return}
+  if(e.key==="Tab"){if(e.preventDefault)e.preventDefault();var v=inp.value,sp=v.lastIndexOf(" "),w=v.slice(sp+1).toLowerCase(),pool,rr;if(sp<0)pool=["help","open","list","back","examples","unscramble","unlock","hint","progress","clear"];else{rr=node(".");pool=rr.n&&typeof rr.n==="object"?Object.keys(rr.n).filter(function(k){return(k.charAt(0)!=="."||w.charAt(0)===".")&&!(rr.n===FS&&k==="tide"&&!FL.tide)}):[]}var mm=pool.filter(function(k){return k.toLowerCase().indexOf(w)===0});if(mm.length===1)inp.value=v.slice(0,sp+1)+mm[0];else if(mm.length>1)p(mm.join("   "));return}
+  if(e.key!=="Enter")return;SFX.seek(3);var c=inp.value.trim();if(c&&hist[hist.length-1]!==c)hist.push(c);hi=hist.length;var a=c.split(/\s+/),m=a[0],r;inp.value="";out.innerHTML="";var ec=E("div","ec");ec.textContent="$ "+c;out.appendChild(ec);m=(m||"").toLowerCase();var AL={list:"ls",read:"cat",where:"pwd",unscramble:"decrypt",who:"whoami"};if(AL[m])m=AL[m];var lc=c.toLowerCase();if(lc==="look around"||lc==="look"||lc==="whats here"||lc==="what is here"){m="ls";a=["ls"]}else if(lc==="go back"){m="back"}else if(lc==="show hidden"){m="ls";a=["ls","all"]}var KN=" help pwd ls cd cat decrypt unlock ask whoami date depth clear sudo examples open back hint progress key ";if(m&&KN.indexOf(" "+m+" ")<0){var tt=node(c);if(tt.locked||(tt.n&&typeof tt.n==="object")||typeof nodeF(c).n==="string"){a=["open",c];m="open"}}if(m==="open"){r=node(a[1]||"/");m=(r.locked||(r.n&&typeof r.n==="object"))?"cd":"cat"}else if(m==="back"){m="cd";a[1]=".."}
+  if(m==="help")p("tap the buttons, or type:\n  open <name>   go back   examples   hint   progress\n  (up arrow repeats a command. tab finishes a name.)\n  unscramble <file> <password>\n  unlock <door> <code>");
   else if(m==="examples")p(EXTXT);else if(m==="pwd")p("/"+cwd.join("/"));
   else if(m==="ls"){r=node(a[1]&&a[1]!=="-a"&&a[1]!=="all"?a[1]:".");var all=a.indexOf("-a")>0||a.indexOf("all")>0;
    if(r.locked)p("locked.");else if(!r.n)p("can’t find that place.");else if(typeof r.n!=="object")p(a[1]);
-   else p(Object.keys(r.n).filter(function(k){return !((k.charAt(0)==="."&&!all)||(r.n===FS&&k==="tide"&&!FL.tide))}).map(function(k){return typeof r.n[k]==="object"?k+"/":k}).join("  ")||"(empty)")}
-  else if(m==="cd"){r=node(a[1]||"/");if(r.locked)p("vault: locked. try: unlock vault <code>");else if(!r.n||typeof r.n!=="object")p("that isn’t a folder. try list.");else cwd=r.p}
-  else if(m==="cat"){r=nodeF(a[1]||"");if(r.locked)p("locked.");else if(typeof r.n!=="string")p("can’t find "+(a[1]||"that file")+". try list.");else p(r.n)}
-  else if(m==="decrypt"){r=nodeF(a[1]||"");var k=(a[2]||"").toUpperCase().replace(/[^A-Z]/g,"");if(typeof r.n!=="string")p("can’t find that file. try list.");else if(!/\.enc$/i.test(a[1]||""))p((a[1]||"file")+" isn’t scrambled. try read.");else if(!k)p("usage: unscramble <file> <password>");else p(vig(r.n,k))}
-  else if(m==="unlock"){if(a[1]==="vault"&&(a[2]||"").replace(/\D/g,"")==="305"){setFlag("vault");SFX.ok();p("vault opened.")}else{SFX.err();p("wrong code.")}}
-  else if(m==="ask"||c==="how are you")p("fine.\nfine.\nfine.\n(it never says anything else.)");
-  else if(m==="whoami")p("doron");else if(m==="date")p("it is always 12:00am down here");
+   else{var ks=Object.keys(r.n).filter(function(k){return !((k.charAt(0)==="."&&!all)||(r.n===FS&&k==="tide"&&!FL.tide))});if(!ks.length)p("(empty)");else{var d=E("div","lsr"),base=(a[1]&&a[1]!=="-a"&&a[1]!=="all")?a[1]+"/":"";ks.forEach(function(k){var bt=E("button","b2",k+(typeof r.n[k]==="object"?"/":""));bt.type="button";bt.onclick=function(){inp.value="open "+base+k;inp.onkeydown({key:"Enter"});inp.focus({preventScroll:true})};d.appendChild(bt)});out.appendChild(d)}}}
+  else if(m==="cd"){r=node(a[1]||"/");if(r.locked)p("locked. needs a 3 digit code: unlock vault <code>");else if(!r.n||typeof r.n!=="object")p("that isn’t a folder. try list.");else{cwd=r.p;p("in /"+cwd.join("/")+". tap look around.")}}
+  else if(m==="cat"){r=nodeF(a[1]||"");if(r.locked)p("locked.");else if(typeof r.n!=="string")p("can’t find "+(a[1]||"that file")+". try list.");else if(/\.enc$/i.test(a[1]||"")){encUI(a[1])}else{p(r.n);if(/^washed up/.test(r.n))win("shore","something washed up","the sea gave something back. it’s turned around.")}}
+  else if(m==="decrypt"){r=nodeF(a[1]||"");var k=(a[2]||"").toUpperCase().replace(/[^A-Z]/g,"");if(typeof r.n!=="string")p("can’t find that file. try list.");else if(!/\.enc$/i.test(a[1]||""))p((a[1]||"file")+" isn’t scrambled. try read.");else if(!k)p("usage: unscramble <file> <password>");else{var dv=vig(r.n.split("\n\n").pop(),k);if(/the key is thunder/.test(dv)){p(dv);win("forecast","forecast decoded","the forecast gave up its key.","THUNDER")}else{SFX.err();p("that password doesn’t unscramble it. try another.")}}}
+  else if(m==="unlock"){if(a[1]==="vault"&&(a[2]||"").replace(/\D/g,"")==="305"){setFlag("vault");SFX.ok();p("vault opened.");win("vault","vault opened","a tape was inside. open vault, then read tape.txt.")}else{SFX.err();p("not that code. it has 3 digits. the phone remembers.")}}
+  else if(m==="ask"||c==="how are you")p(FL.t_done?"fine.\nfine.\nfine.\n...\nyou stayed this far down. thank you for listening to nadir.":"fine.\nfine.\nfine.\n(it never says anything else.)");
+  else if(m==="key"){var kr=submitKey(a.slice(1).join(" "));p(kr===1?"key accepted. a new song is open. ✦":kr===2?"that key is already unlocked.":a[1]?"no such key. keep looking.":"found a word? type: key <word>")}else if(m==="hint")hint();else if(m==="progress")prog();else if(m==="whoami")p("doron");else if(m==="date")p("it is always 12:00am down here");
   else if(m==="depth")p(got.length+" of 5 keys used.");
-  else if(m==="clear")out.innerHTML="";else if(m==="sudo")p("nice try.");else if(m){SFX.err();p(m+": isn’t a command. type help.")};
-  t.scrollTop=t.scrollHeight;b.scrollTop=b.scrollHeight};
+  else if(m==="clear")out.innerHTML="";else if(m==="sudo")p("nice try.");else if(m){SFX.err();p("don’t know “"+m+"”. type help, or tap a button.")};
+  stat();t.scrollTop=t.scrollHeight;b.scrollTop=b.scrollHeight};
  inp.focus({preventScroll:true})}],
 ["tide pool",function(b){var SY=["⚓","✦","☾","◉","≈","♆"],cd,op,lk,mt,mv,tm,st=E("p","sm"),box=E("div","mm"),nw=E("button","b2","new game");
  b.appendChild(st);b.appendChild(box);b.appendChild(nw);nw.onclick=init;
@@ -600,12 +616,23 @@ var APPS=[
  {n:'numbers to letters',d:'a=1, b=2, c=3 ... z=26. use a space between numbers and a / between words. type words to get numbers, or paste numbers to get words.',ex:'8 9',a:'hi',run:function(s){if(/^[\d\s,\/-]+$/.test(s))return s.replace(/\//g,' / ').split(/[\s,-]+/).filter(Boolean).map(function(t){if(t==='/')return ' ';var n=+t;return n>=1&&n<=26?String.fromCharCode(96+n):'?'}).join('');return s.toLowerCase().split('').map(function(c){return c===' '?'/':(c>='a'&&c<='z'?c.charCodeAt(0)-96:'')}).filter(function(x){return x!==''}).join(' ')}}];
  M.forEach(function(m,i){var t=E('button','b2',m.n);t.onclick=function(){sel(i)};tabs.appendChild(t)});
  function sel(i){cur=i;for(var j=0;j<tabs.children.length;j++)tabs.children[j].classList.toggle('on',j===i);desc.textContent=M[i].d;exl.textContent='example:  '+M[i].ex+'   =   '+M[i].a;ta.value='';run()}
- function run(){var s=ta.value.trim();out.textContent=s?M[cur].run(s):'the answer shows up here.'}
+ var kbn=E('button','b2','try this as a key');kbn.hidden=true;kbn.type='button';kbn.onclick=function(){var r=submitKey(out.textContent);kbn.textContent=r===1?'accepted. a song just opened.':r===2?'already unlocked.':'not a key. keep looking.'};
+ function run(){var s=ta.value.trim(),r=s?M[cur].run(s):'';out.textContent=s?r:'the answer shows up here.';kbn.textContent='try this as a key';kbn.hidden=!/^[A-Za-z]{3,12}$/.test(r)}
  ta.placeholder='type or paste here';ta.spellcheck=false;ta.oninput=run;tb.onclick=function(){ta.value=M[cur].ex;run()};
- [tabs,desc,exl,tb,ta,out].forEach(function(e){box.appendChild(e)});b.appendChild(box);sel(0)}]
+ [tabs,desc,exl,tb,ta,out,kbn].forEach(function(e){box.appendChild(e)});b.appendChild(box);sel(0)}],
+["songs",function(b){var w=E("div","sg"),ip=E("p","sgi","five unreleased songs. each one opens with a key. every clue is below. solve it somewhere in this machine, then type the word here."),hd=E("p","sgh"),row=E("div","slot"),inp=E("input"),go=E("button","b2","unlock"),km=E("p","sgm"),ls=E("div"),tm,sig=null;
+ inp.placeholder="found a word? enter it here";inp.autocomplete="off";inp.spellcheck=false;inp.setAttribute("aria-label","enter a key");go.type="button";row.appendChild(inp);row.appendChild(go);
+ [ip,hd,row,km,ls].forEach(function(e){w.appendChild(e)});b.appendChild(w);
+ function draw(){var sg=got.join(",")+(SIX_ON&&got.length>=5?"s":"");if(sg===sig)return;sig=sg;ls.innerHTML="";hd.textContent=got.length>=5?"all five keys found.":got.length+" of 5 keys found";
+  TR.forEach(function(t,i){if(i===5&&!(SIX_ON&&got.length>=5))return;var un=i===5||got.indexOf(i)>-1,r=E("div","sgr"+(un?" on":"")),tx=E("div","sgt");r.appendChild(E("span","sgn","0"+(i+1)));tx.appendChild(E("b","",""));tx.firstChild.textContent=un?t.n:"locked";tx.appendChild(E("small","",""));tx.lastChild.textContent=un?(i===5?"an early song from nadir. you’re hearing it first.":"unlocked. play it loud."):HN[i];r.appendChild(tx);
+   if(un){var pb=E("button","b2","▶");pb.type="button";pb.setAttribute("aria-label","play "+t.n);pb.onclick=function(){playTrack(i)};r.appendChild(pb)}ls.appendChild(r)})}
+ function sub(){if(!inp.value.trim())return;var r=submitKey(inp.value);km.textContent=r===1?"accepted. a new song is open. ✦":r===2?"already unlocked.":"no such key. keep looking.";if(r)inp.value="";draw()}
+ go.onclick=sub;inp.onkeydown=function(e){e.stopPropagation();if(e.key==="Enter")sub()};
+ draw();tm=setInterval(draw,1200);addEventListener("nadir-keys",draw);
+ return{close:function(){clearInterval(tm);removeEventListener("nadir-keys",draw)}}}]
 ];
 (function(){var dk=q("#dk"),icons=q("#icons"),tk=q("#tk"),smn=q("#sm"),W={},zi=1,fw=-1,
-ICO=['<path d="M8 3h11l5 5v21H8z"/><path d="M19 3v5h5M12 14h8M12 18h8M12 22h6"/>','<rect x="3" y="6" width="26" height="20"/><path d="M8 12l5 4-5 4M16 21h8"/>','<circle cx="16" cy="17" r="7"/><path d="M16 6v4M16 24v4M5 17h4M23 17h4M8 9l3 3M24 9l-3 3M8 25l3-3M24 25l-3-3"/>','<path d="M3 20c4-10 7 8 11-2s7 8 13-4"/><circle cx="27" cy="14" r="1"/>','<path d="M8 9h16l-1.5 19h-13zM5 9h22M12 9V5h8v4M13 14v10M19 14v10"/>','<path d="M4 6h24v16H15l-6 5v-5H4z"/><path d="M10 12h12M10 16h8"/>','<path d="M6 4h16v24H6z"/><path d="M10 10h8M10 15h8M10 20h5"/><path d="M20 22l7-7 2 2-7 7-3 1z"/>','<path d="M4 8h24v16H4z"/><path d="M8 16h2M13 16h6M22 16h2"/>'];
+ICO=['<path d="M8 3h11l5 5v21H8z"/><path d="M19 3v5h5M12 14h8M12 18h8M12 22h6"/>','<rect x="3" y="6" width="26" height="20"/><path d="M8 12l5 4-5 4M16 21h8"/>','<circle cx="16" cy="17" r="7"/><path d="M16 6v4M16 24v4M5 17h4M23 17h4M8 9l3 3M24 9l-3 3M8 25l3-3M24 25l-3-3"/>','<path d="M3 20c4-10 7 8 11-2s7 8 13-4"/><circle cx="27" cy="14" r="1"/>','<path d="M8 9h16l-1.5 19h-13zM5 9h22M12 9V5h8v4M13 14v10M19 14v10"/>','<path d="M4 6h24v16H15l-6 5v-5H4z"/><path d="M10 12h12M10 16h8"/>','<path d="M6 4h16v24H6z"/><path d="M10 10h8M10 15h8M10 20h5"/><path d="M20 22l7-7 2 2-7 7-3 1z"/>','<path d="M4 8h24v16H4z"/><path d="M8 16h2M13 16h6M22 16h2"/>','<path d="M12 24V8l14-3v16"/><circle cx="9" cy="24" r="3"/><circle cx="23" cy="21" r="3"/>'];
 function refresh(){Object.keys(W).forEach(function(k){var on=+k===fw&&!W[k].min;W[k].el.classList.toggle("act",on);W[k].tb.classList.toggle("on",on)})}
 function focusW(i){fw=i;W[i].el.style.zIndex=++zi;refresh()}
 function closeW(i){var w=W[i];if(!w)return;SFX.close();if(w.app&&w.app.close)w.app.close();w.el.remove();w.tb.remove();delete W[i];if(fw===i)fw=-1;refresh()}
@@ -692,10 +719,10 @@ A("nadir.exe // doron",300);A("bios v0.9.4  (c) nobody  1998",120);A("",150);
 A("cpu0 ok   cpu1 ok   cpu2 not found",200);A("checking memory ............ 0m",250);
 for(var j=0;j<5;j++)A("memtest 0x"+H(4)+"..0x"+H(4)+"  ok",R(20,45));
 A("reading disk ................ ok",250);
-A("mount /dev/sda1  /          ok",90);A("mount /dev/sda2  /archive   ok",90);A("mount /dev/sdb1  /vault     locked",90);A("mount /dev/null  /tide      ok",90);
+A("mount /dev/sda1  /          ok",90);A("mount /dev/sda2  /archive   ok",90);A("mount /dev/sdb1  /vault     locked",90);try{if(FL.tide)A("mount /dev/null  /tide      ok",90)}catch(e){}
 A("fsck: clean. (it always says clean.)",250);A("",120);
 A("loading kernel modules",300);
-["eye","grain","snow","flashlight","gauge","sonar","tape","tide","eel","bin","phone","vig","morse","binary","a1z26","cursor","hum"].forEach(function(m){A(m==="sonar"?"[warn] sonar.ko: no signal":"[ ok ] insmod "+m+".ko 0x"+H(8),R(15,55))});
+["eye","grain","snow","flashlight","gauge","sonar","tape","eel","bin","phone","vig","morse","binary","a1z26","cursor","hum"].forEach(function(m){A(m==="sonar"?"[warn] sonar.ko: no signal":"[ ok ] insmod "+m+".ko 0x"+H(8),R(15,55))});
 A("",120);A("starting services",300);
 ["audiod","grain-daemon","cursor-follower","descent-tracker","key-ring","dust","sleep"].forEach(function(s){if(s==="sleep"){A("[fail] sleep.service (retry 1)",150);A("[fail] sleep.service (retry 2)",150);A("[ ok ] sleep.service",220)}else A("[ ok ] "+s+".service",R(40,100))});
 A("",120);A("running scripts",300);
@@ -740,8 +767,8 @@ function turnOn(quiet){on=true;scr.classList.remove('dead','off');if(!RM){scr.cl
 function turnOff(){on=false;scr.classList.remove('pw');scr.classList.add(RM?'dead':'off');lit(false);SFX.crtOff()}
 pb.onclick=function(){if(on)turnOff();else turnOn()};
 var ps=q('#ps'),pbig=q('#pbig'),pbt=q('#pbt'),pt=ps.querySelector('.pw1'),lg=ps.querySelector('.lg'),wl=ps.querySelector('.wl'),pin=q('#pin'),er=q('#lerr'),hn=q('#lhn'),fg=q('#lfg'),tries=0,booting=false,hi=0,
-HT=['where every descent starts.','the gauge up top knows. read it at the very top of the page.','it\u2019s a number. you can spell it out, too.'],
-OKP=['ZERO','0','0M','ZEROM','0METER','0METERS','ZEROMETER','ZEROMETERS'];
+HT=['where every descent starts: the highest point.','the opposite of nadir.','six letters. it starts with z.'],
+OKP=['ZENITH','ZERO','0','0M','ZEROM','0METER','0METERS','ZEROMETER','ZEROMETERS'];
 var rcv=ps.querySelector('.rc');function set(s){ps.dataset.s=s;pt.hidden=s!=='off';pbt.hidden=s!=='boot';lg.hidden=s!=='login';wl.hidden=s!=='welcome';if(rcv)rcv.hidden=s!=='crash'}
 window.deskPossess=function(){var was={on:on,hid:ps.hidden};if(!on)turnOn(true);ps.classList.add('out');ps.hidden=true;return was};
 window.deskRelease=function(was){if(window.deskClear)window.deskClear();if(!was)return;if(!was.hid){ps.hidden=false;ps.classList.remove('out')}if(!was.on)turnOff()};
