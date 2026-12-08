@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="favicon.png">
 
-<meta name="claude:search" content="Album website for nadir by Doron. Black and white, grainy and quiet, built around the album art of an eye. A flashlight-style hero, a descent gauge, five locked unreleased tracks and a console with a terminal, a memory match game, snake, recycle bin, messages and a notepad. Visitors find five hidden keys to unlock songs; after the fifth the whole screen crashes into a terminal that asks to recover lost files, and a sixth song glitches into view while the title flickers between five and six. Similar to an ARG or puzzle-box album site.">
+<meta name="claude:search" content="Album website for nadir by Doron. Black and white, grainy and quiet, built around the album art of an eye. A flashlight-style hero, a descent gauge, five locked unreleased tracks and a console with a terminal, a memory match game, snake, recycle bin, messages, a notepad and a decoder for morse, binary and numbers. Visitors find five hidden keys to unlock songs; after the fifth the whole screen crashes into a terminal that asks to recover lost files, and a sixth song glitches into view while the title flickers between five and six. Similar to an ARG or puzzle-box album site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,400;1,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -174,6 +174,7 @@ h2{font:italic 300 clamp(44px,8vw,92px)/.95 "Cormorant Garamond",serif;margin:0 
 #crash .in{display:flex;gap:8px;align-items:center}#crash .in input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--bone);font:inherit;font-size:16px;caret-color:var(--bone);padding:0;text-shadow:inherit}
 html:has(body.crashlock),body.crashlock{overflow:hidden}
 .nt{display:flex;flex-direction:column;height:100%;gap:6px}.nt textarea{flex:1;min-height:240px;width:100%;box-sizing:border-box;resize:none;background:rgba(255,255,255,.04);border:1px solid var(--line);color:inherit;font:inherit;padding:10px;outline:0}.nt textarea:focus{border-color:var(--bone)}.nt .sm{margin:0}
+.dc{display:flex;flex-direction:column;gap:10px}.dc .tabs{display:flex;gap:6px;flex-wrap:wrap}.dc .b2{align-self:flex-start}.dc .tabs .b2.on{background:var(--bone);color:#090909}.dc .sm{margin:0}.dc textarea{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;background:rgba(255,255,255,.04);border:1px solid var(--line);color:inherit;font:inherit;padding:10px;outline:0}.dc textarea:focus{border-color:var(--bone)}.dc .dco{white-space:pre-wrap;word-break:break-word;min-height:44px;border:1px dashed var(--line);padding:10px}
 .card.hid{opacity:0}
 .card.gin{animation:gin 2.4s steps(1) forwards}
 @keyframes gin{0%{opacity:0}6%{opacity:.9;transform:translateX(-8px) skewX(6deg);filter:contrast(3)}9%{opacity:0}16%{opacity:.5;transform:translateX(10px);clip-path:inset(40% 0 20% 0)}20%{opacity:0}30%{opacity:1;transform:none;clip-path:inset(0 0 55% 0)}34%{opacity:.15}40%{opacity:.8;clip-path:inset(60% 0 0 0);transform:translateX(-5px)}46%{opacity:0}58%{opacity:1;clip-path:none;transform:skewX(-4deg)}62%{opacity:.2}70%{opacity:1;transform:translateX(4px)}76%{opacity:.4}84%{opacity:1;transform:none}88%{opacity:.6}100%{opacity:1;transform:none;clip-path:none;filter:none}}
@@ -524,7 +525,8 @@ var FL={};try{FL=JSON.parse(localStorage.getItem("nadir-flags-v1")||"{}")}catch(
 function setFlag(k){FL[k]=1;try{localStorage.setItem("nadir-flags-v1",JSON.stringify(FL))}catch(e){}}
 function vig(t,k){var i=0;return t.replace(/[A-Za-z]/g,function(ch){var u=ch.toUpperCase().charCodeAt(0)-65,s=k.charCodeAt(i++%k.length)-65;return String.fromCharCode((u-s+26)%26+97)})}
 var README="nadir.exe // doron\n\nzero meters. every descent starts at the top.\neach song on nadir sits lower than the last.\nnothing here is random. read it like a map.\nin this machine: a terminal, two games, a bin and a phone.\ntype what you find into the key slot.\nhidden things sink. read down the left edge.\n\nnone of it works alone.";
-var FS={"readme.txt":README,"notes.txt":"nadir is the lowest point. every record has a highest point too.\nthe phone keeps the minutes.\nthe sea gives things back, if you win.\nsome files are scrambled. look in archive. the password opens the file; the key is what’s inside.\ntry: decrypt <file> <password>","archive":{"forecast.enc":"forecast.enc\nscrambled. the password is the highest point.\n\nSSAQZOS LRIOF VINBALQ. XUM DLX MF BABMHRZ"},"vault":{"tape.txt":"tape 02. someone is tapping on the pipes.\n. -. --- ..- --. ....\n(dots and dashes. one letter at a time.)"},"tide":{"shore.log":"washed up:\nLLITS\n\nwhat you do when someone says hold up."},".sonar":"ping.\nping.\nthe last word of the record is in the bin."};
+var FS={"readme.txt":README,"notes.txt":"nadir is the lowest point. every record has a highest point too.\nthe phone keeps the minutes.\nthe sea gives things back, if you win.\nsome files are scrambled. look in archive. the password opens the file; the key is what’s inside.\ntry: unscramble <file> <password>\nstuck on a code? type examples, or use the decoder on the desktop.","archive":{"forecast.enc":"forecast.enc\nscrambled. the password is the highest point.\n\nSSAQZOS LRIOF VINBALQ. XUM DLX MF BABMHRZ"},"vault":{"tape.txt":"tape 02. someone is tapping on the pipes.\n. -. --- ..- --. ....\n(morse code. dots and dashes. a space splits letters. type examples to see how, or use the decoder on the desktop.)"},"tide":{"shore.log":"washed up:\nLLITS\n\nwhat you do when someone says hold up."},".sonar":"ping.\nping.\nthe last word of the record is in the bin."};
+var EXTXT="examples. these puzzles use a few simple codes.\n\nmorse code: dots and dashes make letters.\n  ... --- ...   =   sos\n  a space splits letters. a / splits words.\n\nbinary: ones and zeros make letters. 8 digits is one letter.\n  01101000 01101001   =   hi\n\nnumbers to letters: a=1, b=2, c=3 ... z=26.\n  8 9   =   hi\n\nscrambled text: a password changes every letter.\n  RIJVS with the password KEY   =   hello\n\nthe decoder on the desktop turns morse, binary and numbers into letters for you. open it and press the example button.";
 var APPS=[
 ["readme",function(b){b.innerHTML="<pre>"+README+"</pre>"}],
 ["terminal",function(b){var t=E("div","term"),out=E("div"),row=E("div","",'<span class="pm">$</span> <input aria-label="command" autocomplete="off" spellcheck="false">');t.appendChild(out);t.appendChild(row);b.appendChild(t);var inp=row.querySelector("input"),cwd=[];
@@ -535,21 +537,21 @@ var APPS=[
   for(var j=0;j<st.length;j++){if(typeof cur!=="object"||!(st[j] in cur)||(cur===FS&&st[j]==="tide"&&!FL.tide))return{};cur=cur[st[j]]}
   return{n:cur,p:st}}
  function nodeF(path){var r=node(path);if(r.locked||typeof r.n==="string")return r;var nm=path.split("/").pop(),hit=null;(function w(o){Object.keys(o).forEach(function(k){if(hit)return;var v=o[k];if(o===FS&&((k==="vault"&&!FL.vault)||(k==="tide"&&!FL.tide)))return;if(typeof v==="string"){if(k===nm)hit={n:v}}else w(v)})})(FS);return hit||r}
- p("nadir shell v0.1. type help. try ls.");
- inp.onkeydown=function(e){if(e.key!=="Enter")return;SFX.seek(3);var c=inp.value.trim(),a=c.split(/\s+/),m=a[0],r;inp.value="";p("/"+cwd.join("/")+" $ "+c);
-  if(m==="help")p("help  ls  ls -a  cd  cat  pwd  decrypt <file> <password>  unlock <door> <code>  ask  whoami  date  depth  clear\n\nnot sure where to start? ls looks around. cat <file> reads a file. cd <folder> goes in.\nscrambled files: decrypt <file> <password>. the password opens the file; the key is what’s inside.");
-  else if(m==="pwd")p("/"+cwd.join("/"));
-  else if(m==="ls"){r=node(a[1]&&a[1]!=="-a"?a[1]:".");var all=a.indexOf("-a")>0;
-   if(r.locked)p("locked.");else if(!r.n)p("ls: no such place");else if(typeof r.n!=="object")p(a[1]);
+ p("nadir shell v0.1. type help or examples. try list.");
+ inp.onkeydown=function(e){if(e.key!=="Enter")return;SFX.seek(3);var c=inp.value.trim(),a=c.split(/\s+/),m=a[0],r;inp.value="";p("/"+cwd.join("/")+" $ "+c);var AL={list:"ls",read:"cat",where:"pwd",unscramble:"decrypt",who:"whoami"};if(AL[m])m=AL[m];if(m==="open"){r=node(a[1]||"/");m=(r.locked||(r.n&&typeof r.n==="object"))?"cd":"cat"}else if(m==="back"){m="cd";a[1]=".."}
+  if(m==="help")p("commands:\n  list  see what is here. list all shows hidden things too.\n  open <name>  open a folder or a file\n  read <file>  read a file\n  back  go back one folder\n  where  show where you are\n  unscramble <file> <password>  turn scrambled text into words\n  unlock <door> <code>  open a locked door\n  examples  see what morse, binary and numbers look like\n  clear  clear the screen\n  also try: ask, who, date, depth\n\nnot sure where to start? type list, then open or read something.\nthe old names (ls, cd, cat, decrypt) still work too.\nfiles ending in .enc are scrambled. the password opens the file; the key is what’s inside.");
+  else if(m==="examples")p(EXTXT);else if(m==="pwd")p("/"+cwd.join("/"));
+  else if(m==="ls"){r=node(a[1]&&a[1]!=="-a"&&a[1]!=="all"?a[1]:".");var all=a.indexOf("-a")>0||a.indexOf("all")>0;
+   if(r.locked)p("locked.");else if(!r.n)p("can’t find that place.");else if(typeof r.n!=="object")p(a[1]);
    else p(Object.keys(r.n).filter(function(k){return !((k.charAt(0)==="."&&!all)||(r.n===FS&&k==="tide"&&!FL.tide))}).map(function(k){return typeof r.n[k]==="object"?k+"/":k}).join("  ")||"(empty)")}
-  else if(m==="cd"){r=node(a[1]||"/");if(r.locked)p("vault: locked. try: unlock vault <code>");else if(!r.n||typeof r.n!=="object")p("cd: no such directory");else cwd=r.p}
-  else if(m==="cat"){r=nodeF(a[1]||"");if(r.locked)p("locked.");else if(typeof r.n!=="string")p("cat: "+(a[1]||"?")+": no such file");else p(r.n)}
-  else if(m==="decrypt"){r=nodeF(a[1]||"");var k=(a[2]||"").toUpperCase().replace(/[^A-Z]/g,"");if(typeof r.n!=="string")p("decrypt: no such file");else if(!k)p("usage: decrypt <file> <password>");else p(vig(r.n,k))}
+  else if(m==="cd"){r=node(a[1]||"/");if(r.locked)p("vault: locked. try: unlock vault <code>");else if(!r.n||typeof r.n!=="object")p("that isn’t a folder. try list.");else cwd=r.p}
+  else if(m==="cat"){r=nodeF(a[1]||"");if(r.locked)p("locked.");else if(typeof r.n!=="string")p("can’t find "+(a[1]||"that file")+". try list.");else p(r.n)}
+  else if(m==="decrypt"){r=nodeF(a[1]||"");var k=(a[2]||"").toUpperCase().replace(/[^A-Z]/g,"");if(typeof r.n!=="string")p("can’t find that file. try list.");else if(!/\.enc$/i.test(a[1]||""))p((a[1]||"file")+" isn’t scrambled. try read.");else if(!k)p("usage: unscramble <file> <password>");else p(vig(r.n,k))}
   else if(m==="unlock"){if(a[1]==="vault"&&(a[2]||"").replace(/\D/g,"")==="305"){setFlag("vault");SFX.ok();p("vault opened.")}else{SFX.err();p("wrong code.")}}
   else if(m==="ask"||c==="how are you")p("fine.\nfine.\nfine.\n(it never says anything else.)");
   else if(m==="whoami")p("doron");else if(m==="date")p("it is always 12:00am down here");
   else if(m==="depth")p(got.length+" of 5 keys used.");
-  else if(m==="clear")out.innerHTML="";else if(m==="sudo")p("nice try.");else if(m){SFX.err();p(m+": command not found")};
+  else if(m==="clear")out.innerHTML="";else if(m==="sudo")p("nice try.");else if(m){SFX.err();p(m+": isn’t a command. type help.")};
   t.scrollTop=t.scrollHeight;b.scrollTop=b.scrollHeight};
  inp.focus({preventScroll:true})}],
 ["tide pool",function(b){var SY=["⚓","✦","☾","◉","≈","♆"],cd,op,lk,mt,mv,tm,st=E("p","sm"),box=E("div","mm"),nw=E("button","b2","new game");
@@ -557,7 +559,7 @@ var APPS=[
  function init(){clearTimeout(tm);cd=SY.concat(SY);for(var i=cd.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=cd[i];cd[i]=cd[j];cd[j]=t}op=[];mt=[];lk=false;mv=0;st.textContent="find the six matching pairs. no limit on tries.";draw()}
  function draw(){box.innerHTML="";cd.forEach(function(s,i){var up=op.indexOf(i)>-1||mt.indexOf(i)>-1,c=E("button",up?"o":"",up?s:"");c.setAttribute("aria-label",up?s:"hidden card");c.onclick=function(){pick(i)};box.appendChild(c)})}
  function pick(i){if(lk||op.indexOf(i)>-1||mt.indexOf(i)>-1)return;SFX.step();op.push(i);draw();if(op.length<2)return;mv++;
-  if(cd[op[0]]===cd[op[1]]){mt.push(op[0],op[1]);op=[];SFX.ok();draw();if(mt.length===cd.length){SFX.win();setFlag("tide");st.textContent="all matched in "+mv+" tries. something washed up in the terminal. look around."}else st.textContent=mt.length/2+" of 6 pairs found."}
+  if(cd[op[0]]===cd[op[1]]){mt.push(op[0],op[1]);op=[];SFX.ok();draw();if(mt.length===cd.length){SFX.win();setFlag("tide");st.textContent="all matched in "+mv+" tries. something washed up in the terminal. look around. what washes up is turned around."}else st.textContent=mt.length/2+" of 6 pairs found."}
   else{lk=true;tm=setTimeout(function(){op=[];lk=false;draw()},800)}}
  init()}],
  ["eel",function(b){var S=15,C=22,cv=E("canvas","g"),st=E("p","sm","reach 8 to get the key. arrows or wasd."),kp=E("p","sm"),x,sn,dir,nd,food,score,tm,ok=true;function showK(){kp.innerHTML='the eel spits out numbers: <span class="key">1 6 12 15 1 20</span>'}if(FL.eel)showK();cv.width=cv.height=S*C;
@@ -590,10 +592,20 @@ var APPS=[
  try{ta.value=localStorage.getItem(K)||""}catch(e){}
  function sv(){try{localStorage.setItem(K,ta.value);st.textContent="saved"}catch(e){st.textContent="can’t save here"}}
  ta.oninput=function(){st.textContent="...";clearTimeout(t);t=setTimeout(sv,400)};
- return{close:function(){clearTimeout(t);sv()}}}]
+ return{close:function(){clearTimeout(t);sv()}}}],
+["decoder",function(b){var MC={a:'.-',b:'-...',c:'-.-.',d:'-..',e:'.',f:'..-.',g:'--.',h:'....',i:'..',j:'.---',k:'-.-',l:'.-..',m:'--',n:'-.',o:'---',p:'.--.',q:'--.-',r:'.-.',s:'...',t:'-',u:'..-',v:'...-',w:'.--',x:'-..-',y:'-.--',z:'--..','0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.'},RV={},box=E('div','dc'),tabs=E('div','tabs'),desc=E('p','sm'),exl=E('p','sm'),tb=E('button','b2','try the example'),ta=E('textarea'),out=E('div','dco'),cur=0;
+ Object.keys(MC).forEach(function(k){RV[MC[k]]=k});
+ var M=[{n:'morse',d:'dots and dashes make letters. use a space between letters and a / between words. type words to get morse, or paste morse to get words.',ex:'... --- ...',a:'sos',run:function(s){if(/^[-. \/\s]+$/.test(s)&&/[.-]/.test(s))return s.split(/\s*\/\s*/).map(function(w){return w.trim().split(/\s+/).map(function(c){return RV[c]||'?'}).join('')}).join(' ');return s.toLowerCase().split(/\s+/).map(function(w){return w.split('').map(function(c){return MC[c]||''}).filter(Boolean).join(' ')}).join(' / ')}},
+ {n:'binary',d:'ones and zeros make letters. every 8 digits is one letter. type words to get binary, or paste binary to get words.',ex:'01101000 01101001',a:'hi',run:function(s){if(/^[01\s]+$/.test(s)){var bits=s.replace(/\s+/g,'');return (bits.match(/.{1,8}/g)||[]).map(function(x){return String.fromCharCode(parseInt(x,2))}).join('')}return s.split('').map(function(c){var n=c.charCodeAt(0).toString(2);while(n.length<8)n='0'+n;return n}).join(' ')}},
+ {n:'numbers to letters',d:'a=1, b=2, c=3 ... z=26. use a space between numbers and a / between words. type words to get numbers, or paste numbers to get words.',ex:'8 9',a:'hi',run:function(s){if(/^[\d\s,\/-]+$/.test(s))return s.replace(/\//g,' / ').split(/[\s,-]+/).filter(Boolean).map(function(t){if(t==='/')return ' ';var n=+t;return n>=1&&n<=26?String.fromCharCode(96+n):'?'}).join('');return s.toLowerCase().split('').map(function(c){return c===' '?'/':(c>='a'&&c<='z'?c.charCodeAt(0)-96:'')}).filter(function(x){return x!==''}).join(' ')}}];
+ M.forEach(function(m,i){var t=E('button','b2',m.n);t.onclick=function(){sel(i)};tabs.appendChild(t)});
+ function sel(i){cur=i;for(var j=0;j<tabs.children.length;j++)tabs.children[j].classList.toggle('on',j===i);desc.textContent=M[i].d;exl.textContent='example:  '+M[i].ex+'   =   '+M[i].a;ta.value='';run()}
+ function run(){var s=ta.value.trim();out.textContent=s?M[cur].run(s):'the answer shows up here.'}
+ ta.placeholder='type or paste here';ta.spellcheck=false;ta.oninput=run;tb.onclick=function(){ta.value=M[cur].ex;run()};
+ [tabs,desc,exl,tb,ta,out].forEach(function(e){box.appendChild(e)});b.appendChild(box);sel(0)}]
 ];
 (function(){var dk=q("#dk"),icons=q("#icons"),tk=q("#tk"),smn=q("#sm"),W={},zi=1,fw=-1,
-ICO=['<path d="M8 3h11l5 5v21H8z"/><path d="M19 3v5h5M12 14h8M12 18h8M12 22h6"/>','<rect x="3" y="6" width="26" height="20"/><path d="M8 12l5 4-5 4M16 21h8"/>','<circle cx="16" cy="17" r="7"/><path d="M16 6v4M16 24v4M5 17h4M23 17h4M8 9l3 3M24 9l-3 3M8 25l3-3M24 25l-3-3"/>','<path d="M3 20c4-10 7 8 11-2s7 8 13-4"/><circle cx="27" cy="14" r="1"/>','<path d="M8 9h16l-1.5 19h-13zM5 9h22M12 9V5h8v4M13 14v10M19 14v10"/>','<path d="M4 6h24v16H15l-6 5v-5H4z"/><path d="M10 12h12M10 16h8"/>','<path d="M6 4h16v24H6z"/><path d="M10 10h8M10 15h8M10 20h5"/><path d="M20 22l7-7 2 2-7 7-3 1z"/>'];
+ICO=['<path d="M8 3h11l5 5v21H8z"/><path d="M19 3v5h5M12 14h8M12 18h8M12 22h6"/>','<rect x="3" y="6" width="26" height="20"/><path d="M8 12l5 4-5 4M16 21h8"/>','<circle cx="16" cy="17" r="7"/><path d="M16 6v4M16 24v4M5 17h4M23 17h4M8 9l3 3M24 9l-3 3M8 25l3-3M24 25l-3-3"/>','<path d="M3 20c4-10 7 8 11-2s7 8 13-4"/><circle cx="27" cy="14" r="1"/>','<path d="M8 9h16l-1.5 19h-13zM5 9h22M12 9V5h8v4M13 14v10M19 14v10"/>','<path d="M4 6h24v16H15l-6 5v-5H4z"/><path d="M10 12h12M10 16h8"/>','<path d="M6 4h16v24H6z"/><path d="M10 10h8M10 15h8M10 20h5"/><path d="M20 22l7-7 2 2-7 7-3 1z"/>','<path d="M4 8h24v16H4z"/><path d="M8 16h2M13 16h6M22 16h2"/>'];
 function refresh(){Object.keys(W).forEach(function(k){var on=+k===fw&&!W[k].min;W[k].el.classList.toggle("act",on);W[k].tb.classList.toggle("on",on)})}
 function focusW(i){fw=i;W[i].el.style.zIndex=++zi;refresh()}
 function closeW(i){var w=W[i];if(!w)return;SFX.close();if(w.app&&w.app.close)w.app.close();w.el.remove();w.tb.remove();delete W[i];if(fw===i)fw=-1;refresh()}
@@ -620,7 +632,7 @@ smn.insertBefore(E("div","sh","N A D I R"),smn.firstChild);
 q("#stb").onclick=function(e){e.stopPropagation();smn.hidden=!smn.hidden};
 dk.addEventListener("pointerdown",function(e){if(!smn.contains(e.target))smn.hidden=true});
 window.deskClear=function(){Object.keys(W).forEach(function(k){var w=W[k];try{if(w.app&&w.app.close)w.app.close()}catch(e){}w.el.remove();w.tb.remove();delete W[k]});fw=-1};
-window.deskCrash=function(ms){var end=performance.now()+ms,CMD=["help","ls","cat readme.txt","ls -a","cd archive","cat forecast.enc","decrypt forecast.enc zenith","cd /","unlock vault 305","cd vault","cat tape.txt","ask","sudo rm -rf /","whoami","depth","cat .sonar","ls"],ci=0,typing=false,N=APPS.length;
+window.deskCrash=function(ms){var end=performance.now()+ms,CMD=["help","list","read readme.txt","list all","open archive","read forecast.enc","unscramble forecast.enc zenith","open /","unlock vault 305","open vault","read tape.txt","ask","sudo rm -rf /","who","depth","read .sonar","list"],ci=0,typing=false,N=APPS.length;
  function live(){return performance.now()<end}
  function pick(a){return a[Math.random()*a.length|0]}
  function typeNext(){if(!live())return;var el=W[1]&&W[1].el.querySelector("input");if(!el||typing){setTimeout(typeNext,200);return}typing=true;var c=CMD[ci++%CMD.length],j=0;
