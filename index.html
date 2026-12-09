@@ -1013,7 +1013,7 @@ function turnOn(quiet){on=true;scr.classList.remove('dead','off');if(!RM){scr.cl
 function turnOff(){on=false;scr.classList.remove('pw');scr.classList.add(RM?'dead':'off');lit(false);SFX.crtOff()}
 pb.onclick=function(){if(on)turnOff();else turnOn()};
 var ps=q('#ps'),pbig=q('#pbig'),pbt=q('#pbt'),pt=ps.querySelector('.pw1'),lg=ps.querySelector('.lg'),wl=ps.querySelector('.wl'),pin=q('#pin'),er=q('#lerr'),hn=q('#lhn'),fg=q('#lfg'),tries=0,booting=false,hi=0,
-HT=['use the light. shine it over the picture at the top of the page and look for a word hidden in the eye.','it is also hidden in the readme app. read the first letters of its lines, top to bottom.','it is the highest point, the opposite of nadir. six letters, starts with z.'],
+HT=['use the light. shine it over the picture at the top of the page and look for a hidden word.','it is also hidden in the readme app. read the first letters of its lines, top to bottom.','it is the highest point, the opposite of nadir. six letters, starts with z.'],
 OKP=['ZENITH'];
 var rcv=ps.querySelector('.rc');function set(s){ps.dataset.s=s;pt.hidden=s!=='off';pbt.hidden=s!=='boot';lg.hidden=s!=='login';wl.hidden=s!=='welcome';if(rcv)rcv.hidden=s!=='crash'}
 window.deskPossess=function(){var was={on:on,hid:ps.hidden};if(!on)turnOn(true);ps.classList.add('out');ps.hidden=true;return was};
