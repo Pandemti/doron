@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090909">
-<title>nadir – doron</title>
+<meta name="description" content="can you uncover what’s lost?">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doron">
+<meta property="og:title" content="doron">
+<meta property="og:description" content="can you uncover what’s lost?">
+<meta property="og:url" content="https://whoisdoron.com">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="doron">
+<meta name="twitter:description" content="can you uncover what’s lost?">
+<title>doron</title>
 <meta name="claude:search" content="Album website for nadir by Doron. Black and white, grainy and quiet, built around the album art of an eye. A flashlight-style hero, a descent gauge, five locked unreleased tracks and a console with a terminal, a memory match game, snake, recycle bin, messages, a notepad and a decoder for morse, binary and numbers. Visitors find five hidden keys to unlock songs; after the fifth the whole screen crashes into a terminal that asks to recover lost files, and a sixth song glitches into view while the title flickers between five and six. A hidden message thread with doron that texts back in plain text, sometimes goes quiet, and sends cryptic messages as you progress, and a wallpaper app changes the machine's background. Similar to an ARG or puzzle-box album site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -952,7 +961,7 @@ d.addEventListener("securitypolicyviolation",function(e){if(/frame|child/.test(e
  function inTab(a){return cur==="single"?a.k==="single":a.k!=="single"}
  function pick(b,path){f.src=base+path+tail;sa.querySelectorAll(".btn").forEach(function(x){x.classList.toggle("on",x===b)})}
  function add(label,path){var b=d.createElement("button");b.className="btn";b.type="button";b.dataset.id=path.split("/")[1];b.textContent=label;b.onclick=function(){pick(b,path)};sa.appendChild(b);return b}
- function chips(){sa.innerHTML="";var all=add("all releases","artist/3jFmDCwwvNNgI0EDJbSt9j");all.classList.add("on");REL.filter(inTab).forEach(function(a){add(a.t,"album/"+a.id)});f.src=base+"artist/3jFmDCwwvNNgI0EDJbSt9j"+tail}
+ function chips(){sa.innerHTML="";var all=add("all releases","artist/3jFmDCwwvNNgI0EDJbSt9j");all.classList.add("on");REL.filter(inTab).forEach(function(a){add(a.t,"album/"+a.id)});var u0=base+"artist/3jFmDCwwvNNgI0EDJbSt9j"+tail;if(f.getAttribute("src")!==u0)f.src=u0}
  function setTab(k){cur=k;Object.keys(tb).forEach(function(x){tb[x].classList.toggle("on",x===k);tb[x].setAttribute("aria-selected",x===k?"true":"false")});
   d.querySelectorAll(".rx").forEach(function(x){x.remove()});d.querySelectorAll('.lks a[href="#music"]').forEach(function(x){x.textContent="play"});
   d.querySelectorAll("#ml .rel").forEach(function(r){r.classList.toggle("off",(k==="single")!==(r.dataset.k==="single"))});chips()}
