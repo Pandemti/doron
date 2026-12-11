@@ -408,6 +408,15 @@ html.gilt{--bone:#e9cf8f}
 /* whole-machine light */
 .ttl{justify-content:flex-end}
 .lgt{z-index:6;background:radial-gradient(circle 190px at var(--cx,50%) var(--cy,50%),rgba(255,248,225,.24),rgba(255,248,225,.09) 45%,transparent 72%)}
+
+/* mobile note: stuck on top of the monitor until shaken loose */
+.crt.nt{margin-top:46px}
+.stk.mob{-webkit-mask-image:none;mask-image:none}
+.stk.mob.top{right:auto;left:50%;margin-left:-49px;top:-44px;bottom:auto;transform:rotate(-5deg);z-index:7;background:#cfc9b8}
+.stk.mob.top b,.stk.mob.top u{visibility:hidden}
+.stk.mob.fell{right:auto;left:50%;margin-left:-49px;top:auto;bottom:20px;transform:perspective(600px) rotate(-3deg) scale(1.15);z-index:7}
+.stk.mob.fell.air b,.stk.mob.fell.air u{visibility:hidden}
+.stk.mob.fell.air.air2 b,.stk.mob.fell.air.air2 u{visibility:visible}
 </style>
 </head>
 <body>
@@ -693,6 +702,46 @@ function dim(){clearTimeout(off);n.style.removeProperty("--lx");n.style.removePr
 function aim(x,y,hold){if(!live()){dim();return}var r=n.getBoundingClientRect(),cr=c.getBoundingClientRect();n.style.setProperty("--lx",(x-r.left)+"px");n.style.setProperty("--ly",(y-r.top)+"px");l.style.setProperty("--cx",(x-cr.left)+"px");l.style.setProperty("--cy",(y-cr.top)+"px");c.classList.add("lit");clearTimeout(off);if(hold)off=setTimeout(dim,1500)}
 c.addEventListener("pointermove",function(e){aim(e.clientX,e.clientY,e.pointerType!=="mouse")});c.addEventListener("pointerdown",function(e){aim(e.clientX,e.clientY,e.pointerType!=="mouse")});c.addEventListener("pointerleave",dim);
 if(ps&&window.MutationObserver)new MutationObserver(function(){if(!live())dim()}).observe(ps,{attributes:true,attributeFilter:["hidden","class","data-s"]})})();
+/* mobile: the note is stuck on top of the monitor; shake the phone to knock it loose */
+(function(){var c=document.querySelector(".crt"),n=document.getElementById("stk");if(!c||!n)return;
+if(!matchMedia("(hover:none) and (pointer:coarse)").matches)return;
+var KEY="nadir-note-v1",RMq=matchMedia("(prefers-reduced-motion:reduce)").matches,fell=false,gotMotion=false,taps=0,hits=[],lx=null,ly=0,lz=0,lastW=0,asked=false;
+n.classList.add("mob");c.classList.add("nt");
+try{if(localStorage.getItem(KEY)==="1")fell=true}catch(e){}
+if(fell){n.classList.add("fell");return}
+n.classList.add("top");
+function inView(){var r=c.getBoundingClientRect();return r.top<innerHeight*.9&&r.bottom>innerHeight*.1}
+function wiggle(){if(fell||!n.animate||RMq)return;var t=Date.now();if(t-lastW<260)return;lastW=t;n.animate([{transform:"rotate(-5deg)"},{transform:"rotate(-10deg)"},{transform:"rotate(-1deg)"},{transform:"rotate(-7deg)"},{transform:"rotate(-5deg)"}],{duration:420})}
+function drop(){if(fell)return;fell=true;try{localStorage.setItem(KEY,"1")}catch(e){}
+ removeEventListener("devicemotion",onMotion);
+ var a=n.getBoundingClientRect();n.classList.remove("top");n.classList.add("fell");var b=n.getBoundingClientRect();
+ try{if(window.SFX&&SFX.ok)SFX.ok()}catch(e){}
+ if(RMq||!n.animate)return;
+ var dx=(a.left+a.width/2)-(b.left+b.width/2),dy=(a.top+a.height/2)-(b.top+b.height/2);
+ function T(x,y,ry,r,sc){return "perspective(600px) translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) rotateY("+ry+"deg) rotate("+r+"deg) scale("+sc+")"}
+ var F=1.15,sw=Math.min(40,Math.abs(dx)+26);
+ n.classList.add("air");
+ var an=n.animate([
+  {transform:T(dx,dy,0,-5,1),offset:0},
+  {transform:T(dx,dy,0,-24,1),offset:.10},
+  {transform:T(dx*.8+sw*.7,dy*.87,90,16,1.05),offset:.35},
+  {transform:T(dx*.8+sw*.7,dy*.87,-90,16,1.05),offset:.36},
+  {transform:T(dx*.4-sw*.8,dy*.49,0,-14,1.1),offset:.60},
+  {transform:T(0,0,0,9,F),offset:.80},
+  {transform:T(0,-14,0,-6,F),offset:.88},
+  {transform:T(0,0,0,-1,F),offset:.95},
+  {transform:T(0,0,0,-3,F),offset:1}
+ ],{duration:1900,easing:"linear"});
+ an.onfinish=an.oncancel=function(){n.classList.remove("air")};
+ setTimeout(function(){n.classList.add("air2")},675)}
+function hit(){if(fell||!inView())return;var t=Date.now();hits.push(t);hits=hits.filter(function(x){return x>t-1200});if(hits.length>=4)drop();else wiggle()}
+function onMotion(e){var a=e.accelerationIncludingGravity,r=e.rotationRate;
+ if(a&&a.x!=null){gotMotion=true;if(lx!==null){var d=Math.abs(a.x-lx)+Math.abs(a.y-ly)+Math.abs(a.z-lz);if(d>20)hit();else if(d>9&&inView())wiggle()}lx=a.x;ly=a.y;lz=a.z}
+ if(r&&r.alpha!=null){gotMotion=true;if(Math.abs(r.alpha)+Math.abs(r.beta)+Math.abs(r.gamma)>380)hit()}}
+addEventListener("devicemotion",onMotion);
+function ask(){if(asked)return;asked=true;var D=window.DeviceMotionEvent;if(D&&typeof D.requestPermission==="function"){try{D.requestPermission().then(function(r){if(r!=="granted")asked=false}).catch(function(){asked=false})}catch(e){asked=false}}}
+c.addEventListener("pointerdown",function(e){if(fell)return;var r=n.getBoundingClientRect(),m=22;if(e.clientX<r.left-m||e.clientX>r.right+m||e.clientY<r.top-m||e.clientY>r.bottom+m)return;ask();wiggle();taps++;if(taps>=5&&!gotMotion)drop()});
+})();
 
 
 function vig(t,k){var i=0;return t.replace(/[A-Za-z]/g,function(ch){var u=ch.toUpperCase().charCodeAt(0)-65,s=k.charCodeAt(i++%k.length)-65;return String.fromCharCode((u-s+26)%26+97)})}
@@ -1123,7 +1172,7 @@ function turnOn(quiet){on=true;scr.classList.remove('dead','off');if(!RM){scr.cl
 function turnOff(){on=false;scr.classList.remove('pw');scr.classList.add(RM?'dead':'off');lit(false);SFX.crtOff()}
 pb.onclick=function(){if(on)turnOff();else turnOn()};
 var ps=q('#ps'),pbig=q('#pbig'),pbt=q('#pbt'),pt=ps.querySelector('.pw1'),lg=ps.querySelector('.lg'),wl=ps.querySelector('.wl'),pin=q('#pin'),er=q('#lerr'),hn=q('#lhn'),fg=q('#lfg'),tries=0,booting=false,hi=0,
-HT=['look closely at the computer itself. something is stuck to it.','it only shows where the light touches. move the light around the monitor, slowly.','six letters. it starts with a.'],
+HT=(matchMedia('(hover:none) and (pointer:coarse)').matches?['look closely at the computer itself. something is stuck on top of it.','it will not come loose just by looking. pick up your phone and shake it. (tap the note first if nothing happens.)','six letters. it starts with a.']:['look closely at the computer itself. something is stuck to it.','it only shows where the light touches. move the light around the monitor, slowly.','six letters. it starts with a.']),
 OKP=['ANCHOR'];
 var rcv=ps.querySelector('.rc');function set(s){ps.dataset.s=s;pt.hidden=s!=='off';pbt.hidden=s!=='boot';lg.hidden=s!=='login';wl.hidden=s!=='welcome';if(rcv)rcv.hidden=s!=='crash'}
 window.deskPossess=function(){var was={on:on,hid:ps.hidden};if(!on)turnOn(true);ps.classList.add('out');ps.hidden=true;return was};
