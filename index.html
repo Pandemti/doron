@@ -421,10 +421,24 @@ html.gilt{--bone:#e9cf8f}
 .stk.mob.fell.air.air2 b,.stk.mob.fell.air.air2 u{visibility:visible}
 /* fullscreen: no gap above the machine, no sticky note */
 body.mfs .crt.nt{margin-top:0}
-body.mfs .stk{display:none!important}
+body.mfs .lgt{display:none!important}
+/* note sits on the chin, just right of the NADIR label */
+.bezel{position:relative}
+.stk{right:auto;left:150px;top:auto;bottom:3px;width:112px;padding:11px 6px 6px;transform:rotate(2deg);z-index:7}
+.stk b{font-size:10px;line-height:1.2}
+.stk u{font-size:20px;margin-top:1px}
+.stk i{top:-5px;width:30px;height:9px;margin-left:-15px}
+.stk.mob{width:72px}
+.stk.mob u{font-size:18px}
+.crt.nt{margin-top:44px}
+.stk.mob.top{left:110px;margin-left:0;top:-30px;bottom:auto;transform:rotate(-4deg)}
+.stk.mob.fell{left:110px;margin-left:0;top:auto;bottom:4px;transform:perspective(600px) rotate(-2deg)}
+@media (hover:none) and (pointer:coarse){.fsb{font-size:9px;letter-spacing:.06em;padding:2px 6px}body.mfs .fsb{font-size:11px;letter-spacing:.1em;padding:3px 10px}}
+@media (hover:none) and (pointer:coarse){body.mfs .stk{display:none!important}}
+.fsb{display:inline-block}
 /* phone note: smaller, sits in the gap between the NADIR label and the buttons */
-.stk.mob{width:84px}
-.stk.mob u{font-size:22px}
+.stk.mob{width:72px}
+.stk.mob u{font-size:18px}
 .stk.mob.top,.stk.mob.fell{left:47%;margin-left:-42px}
 </style>
 </head>
@@ -451,7 +465,7 @@ body.mfs .stk{display:none!important}
 <section class="s" id="machine">
   <h2>the machine.</h2>
   <p class="lead">an old computer, still plugged in. nobody has used it in a long time. turn it on. open everything. read everything.</p>
-  <div class="crt"><div class="stk" id="stk" aria-hidden="true"><i></i><b>password:</b><u>anchor</u></div><div class="lgt" id="lgt" aria-hidden="true"></div><div class="bezel"><div class="scr"><div class="con"><div class="ttl"><span>v1.0</span></div><div id="dk"><div class="icons" id="icons"></div><div id="sm" hidden></div></div><div class="mk"><span>key</span><input id="mky" placeholder="found a key? enter it here" autocomplete="off" spellcheck="false" aria-label="Enter a key"><button class="b2" id="mkb" type="button">enter</button><span id="mkm" role="status"></span></div><div class="tb"><button class="st" id="stb" type="button">start</button><button class="st trb" id="trb" type="button" aria-label="trophies"><svg viewBox="0 0 32 32" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 5h12v8a6 6 0 0 1-12 0z"/><path d="M10 7H5c0 5 2 7 5 7.5M22 7h5c0 5-2 7-5 7.5M16 19v5M10 28h12"/></svg><span id="trn">0/8</span></button><div class="tk" id="tk"></div><span class="clk">12:00 am</span></div></div><div id="ps" class="ps" data-s="off"><div class="pw1"><button id="pbig" type="button" aria-label="power on"><svg viewBox="0 0 32 32" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M16 4v11"/><path d="M9.5 8.5a10 10 0 1013 0"/></svg></button><p class="pt">press to power on</p></div><pre id="pbt" class="pbt" hidden></pre><div class="lg" hidden><div class="av"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 24c6-10 14-14 20-14s14 4 20 14c-6 10-14 14-20 14S10 34 4 24z"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="2.5" fill="currentColor"/></svg></div><div class="un">doron</div><div class="pr"><input id="pin" type="password" autocomplete="new-password" spellcheck="false" placeholder="password" aria-label="password"><button id="lgo" type="button" aria-label="log in">&rarr;</button></div><div class="hn" id="lhn"></div><div class="er" id="lerr" aria-live="polite"></div><button class="fg" id="lfg" type="button">another hint?</button></div><div class="wl" hidden>welcome.</div></div><i class="glass"></i></div><div class="chin"><span class="brand">N A D I R</span><span class="pwr"><button type="button" class="fsb" id="fsb" aria-label="toggle full screen">full screen</button><span class="led"></span><button class="btn2" id="pwb" type="button" aria-label="monitor power"></button></span></div></div><div class="neck"></div><div class="foot"></div></div>
+  <div class="crt"><div class="lgt" id="lgt" aria-hidden="true"></div><div class="bezel"><div class="stk" id="stk" aria-hidden="true"><i></i><b>password:</b><u>anchor</u></div><div class="scr"><div class="con"><div class="ttl"><span>v1.0</span></div><div id="dk"><div class="icons" id="icons"></div><div id="sm" hidden></div></div><div class="mk"><span>key</span><input id="mky" placeholder="found a key? enter it here" autocomplete="off" spellcheck="false" aria-label="Enter a key"><button class="b2" id="mkb" type="button">enter</button><span id="mkm" role="status"></span></div><div class="tb"><button class="st" id="stb" type="button">start</button><button class="st trb" id="trb" type="button" aria-label="trophies"><svg viewBox="0 0 32 32" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 5h12v8a6 6 0 0 1-12 0z"/><path d="M10 7H5c0 5 2 7 5 7.5M22 7h5c0 5-2 7-5 7.5M16 19v5M10 28h12"/></svg><span id="trn">0/8</span></button><div class="tk" id="tk"></div><span class="clk">12:00 am</span></div></div><div id="ps" class="ps" data-s="off"><div class="pw1"><button id="pbig" type="button" aria-label="power on"><svg viewBox="0 0 32 32" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M16 4v11"/><path d="M9.5 8.5a10 10 0 1013 0"/></svg></button><p class="pt">press to power on</p></div><pre id="pbt" class="pbt" hidden></pre><div class="lg" hidden><div class="av"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 24c6-10 14-14 20-14s14 4 20 14c-6 10-14 14-20 14S10 34 4 24z"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="2.5" fill="currentColor"/></svg></div><div class="un">doron</div><div class="pr"><input id="pin" type="password" autocomplete="new-password" spellcheck="false" placeholder="password" aria-label="password"><button id="lgo" type="button" aria-label="log in">&rarr;</button></div><div class="hn" id="lhn"></div><div class="er" id="lerr" aria-live="polite"></div><button class="fg" id="lfg" type="button">another hint?</button></div><div class="wl" hidden>welcome.</div></div><i class="glass"></i></div><div class="chin"><span class="brand">N A D I R</span><span class="pwr"><button type="button" class="fsb" id="fsb" aria-label="toggle full screen">full screen</button><span class="led"></span><button class="btn2" id="pwb" type="button" aria-label="monitor power"></button></span></div></div><div class="neck"></div><div class="foot"></div></div>
 </section>
 <footer><div class="big">you made it down here.<br>thanks for looking.</div><div id="shelf"></div><button id="rst">reset progress</button></footer>
 </div>
