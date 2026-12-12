@@ -14,7 +14,7 @@
 <meta name="twitter:title" content="doron">
 <meta name="twitter:description" content="can you uncover what’s lost?">
 <title>doron</title>
-<meta name="claude:search" content="Album website for nadir by Doron. Black and white, grainy and quiet, built around the album art of an eye. A flashlight-style hero, a descent gauge, five locked tracks scrapped from the album and a console with a terminal, a memory match game, snake, recycle bin, messages, a notepad and a decoder for morse, binary and numbers. Visitors find five hidden keys to unlock songs; after the fifth the whole screen crashes into a terminal that asks to recover lost files, and a sixth song glitches into view while the title flickers between five and six. A hidden message thread with doron that texts back in plain text, sometimes goes quiet, and sends cryptic messages as you progress, and a wallpaper app changes the machine's background. Similar to an ARG or puzzle-box album site.">
+<meta name="claude:search" content="Album website for nadir by Doron. Black and white, grainy and quiet, built around the album art of an eye. A flashlight-style hero, a descent gauge, five locked tracks scrapped from the album and a console with a terminal, a memory match game, snake, recycle bin, messages, a notepad and a decoder for morse, binary and numbers. Visitors find five hidden keys to unlock songs; after the fifth the whole screen crashes into a terminal that asks to recover lost files, and a sixth song glitches into view while the title flickers between five and six. A hidden message thread with doron that texts back in plain text, sometimes goes quiet, and sends cryptic messages as you progress, and a wallpaper app changes the machine's background. A badge on the songs app shows when a new song has been unlocked, and in full screen the now-playing bar and sound controls stay on screen. Similar to an ARG or puzzle-box album site.">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -371,7 +371,7 @@ body:not([data-view=nadir]) #hero{min-height:84svh}body[data-view=nadir] .hc .tx
 .fsb{display:none;background:linear-gradient(#35332f,#1d1c1a);color:var(--bone);border:1px solid #444139;border-radius:3px;padding:2px 10px;font:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 @media (max-width:760px),(pointer:coarse){.fsb{display:inline-block}}
 body.mfs{overflow:hidden}
-body.mfs #nav,body.mfs #gauge,body.mfs #np,body.mfs #where{display:none!important}
+body.mfs #nav,body.mfs #gauge,body.mfs #where{display:none!important}
 body.mfs .crt{position:fixed;inset:0;z-index:90;width:100%;max-width:none;height:100vh;height:100dvh;background:#000;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 body.mfs .bezel{height:100%;padding:0;border:0;border-radius:0;box-shadow:none;background:#000;display:flex;flex-direction:column}
 body.mfs .scr{flex:1;min-height:0;border-radius:0;box-shadow:none}
@@ -440,6 +440,24 @@ body.mfs .lgt{display:none!important}
 .stk.mob{width:72px}
 .stk.mob u{font-size:18px}
 .stk.mob.top,.stk.mob.fell{left:47%;margin-left:-42px}
+/* new-song badge */
+.ic{position:relative}
+.nbd{position:absolute;top:1px;left:calc(50% + 7px);min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--bone);color:#090909;font:500 10px/16px "DM Mono",monospace;font-style:normal;letter-spacing:0;text-align:center;text-shadow:none;box-shadow:0 0 0 2px #090909,0 0 10px rgba(231,227,220,.6);animation:nbp 2s ease-in-out infinite;pointer-events:none;z-index:2}
+#sm button .nbd{position:static;display:inline-block;vertical-align:middle;margin-left:10px;box-shadow:none}
+#sm button:hover .nbd{background:#090909;color:var(--bone)}
+@keyframes nbp{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.nbd{animation:none}}
+.sg .sgr[data-new] .sgt b::after{content:"new";display:inline-block;vertical-align:middle;margin-left:10px;padding:1px 6px;background:var(--bone);color:#090909;font:500 9px/14px "DM Mono",monospace;font-style:normal;letter-spacing:.14em;text-transform:uppercase}
+/* full screen: keep now-playing + sound controls on screen */
+#fsc{display:none}
+body.mfs #fsc{display:flex;position:fixed;top:calc(env(safe-area-inset-top,0px) + 4px);left:calc(env(safe-area-inset-left,0px) + 6px);z-index:2000000;align-items:center;gap:12px;padding:3px 10px;background:#090909;color:var(--bone);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+body.mfs #fsc label{display:flex;align-items:center;gap:8px}
+body.mfs #fsc input{width:72px;height:14px;margin:0;cursor:pointer;accent-color:#fff}
+body.mfs #fsc button{background:none;border:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;opacity:.85}
+body.mfs #fsc button:hover{opacity:1}
+body.mfs #fsc button[aria-pressed=false]{text-decoration:line-through;opacity:.45}
+body.mfs #np{bottom:calc(44px + env(safe-area-inset-bottom,0px));z-index:2000000}
+@media (max-width:520px){body.mfs #fsc label span{display:none}body.mfs #fsc input{width:56px}}
 </style>
 </head>
 <body>
@@ -1333,6 +1351,39 @@ setTimeout(function(){
  idx=0;show()},500)
 };
 (function(){var sm=document.getElementById("sm");if(!sm)return;var b=document.createElement("button");b.type="button";b.textContent="take the tour";b.onclick=function(){sm.hidden=true;window.tourStart(true)};sm.appendChild(b)})();
+})();
+</script>
+<script>
+(function(){
+var SEENK="nadir-songs-seen-v1",seen=null,HL={};
+function unl(){var a=[];try{got.forEach(function(i){if(a.indexOf(i)<0)a.push(i)});if(SIX_ON&&got.length>=5&&a.indexOf(5)<0)a.push(5)}catch(e){}return a}
+function persist(){try{localStorage.setItem(SEENK,JSON.stringify(seen))}catch(e){}}
+try{var s0=JSON.parse(localStorage.getItem(SEENK));if(Array.isArray(s0))seen=s0}catch(e){}
+if(!seen){seen=unl();persist()}
+function fresh(){return unl().filter(function(i){return seen.indexOf(i)<0})}
+function viewing(){return !!document.querySelector(".wn:not([hidden]) .sg")}
+function nameOf(b){var s=b.querySelector("span");if(s)return s.textContent.trim().toLowerCase();var n=b.firstChild;return n&&n.nodeType===3?n.nodeValue.trim().toLowerCase():""}
+function paint(){var n=fresh().length;document.querySelectorAll("#icons .ic,#sm button").forEach(function(b){if(nameOf(b)!=="songs")return;var i=b.querySelector(".nbd");if(!n){if(i)i.remove();b.removeAttribute("aria-label");return}if(!i){i=document.createElement("i");i.className="nbd";i.setAttribute("aria-hidden","true");b.appendChild(i)}if(i.textContent!==String(n))i.textContent=n;b.setAttribute("aria-label","songs, "+n+" new")})}
+function mark(){document.querySelectorAll(".sg .sgr").forEach(function(r){var s=r.querySelector(".sgn"),i=s?parseInt(s.textContent,10)-1:-1;if(HL[i]&&r.classList.contains("on"))r.setAttribute("data-new","");else r.removeAttribute("data-new")})}
+function tick(){if(viewing()){fresh().forEach(function(i){HL[i]=1;seen.push(i);persist()})}else{HL={}}paint();mark()}
+addEventListener("nadir-keys",function(){setTimeout(tick,0);setTimeout(tick,150)});
+setInterval(tick,600);tick();
+
+var crt=document.querySelector(".crt"),np=document.getElementById("np"),vol=document.getElementById("vol"),snd=document.getElementById("snd"),bd=document.body;
+if(!crt||!np||!vol||!snd)return;
+var fsc=document.createElement("div");fsc.id="fsc";fsc.setAttribute("role","group");fsc.setAttribute("aria-label","sound controls");
+fsc.innerHTML='<label><span>vol</span><input id="fvol" type="range" min="0" max="100" value="100" aria-label="volume"></label><button id="fsnd" type="button" aria-label="toggle sound effects" aria-pressed="true">sfx on</button>';
+crt.appendChild(fsc);
+var fv=fsc.querySelector("#fvol"),fb=fsc.querySelector("#fsnd");
+function syncS(){fb.textContent=snd.textContent;fb.setAttribute("aria-pressed",snd.getAttribute("aria-pressed")||"true")}
+function syncV(){fv.value=vol.value}
+fv.oninput=function(){vol.value=fv.value;vol.dispatchEvent(new Event("input"))};
+fv.onchange=function(){vol.dispatchEvent(new Event("change"))};
+fb.onclick=function(){snd.click();syncS()};
+new MutationObserver(syncS).observe(snd,{childList:true,characterData:true,subtree:true,attributes:true});
+var ph=document.createComment("np"),moved=false;
+function place(){var f=bd.classList.contains("mfs");if(f&&!moved){np.parentNode.insertBefore(ph,np);crt.appendChild(np);moved=true;syncS();syncV()}else if(!f&&moved){ph.parentNode.insertBefore(np,ph);ph.parentNode.removeChild(ph);moved=false}}
+new MutationObserver(place).observe(bd,{attributes:true,attributeFilter:["class"]});place();
 })();
 </script>
 </body>
