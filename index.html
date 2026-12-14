@@ -14,7 +14,7 @@
 <meta name="twitter:title" content="doron">
 <meta name="twitter:description" content="can you uncover what’s lost?">
 <title>doron</title>
-<meta name="claude:search" content="Album website for nadir by Doron. Black and white, grainy and quiet, built around the album art of an eye. A flashlight-style hero, a descent gauge, five locked tracks scrapped from the album and a console with a terminal, a memory match game, snake, recycle bin, messages, a notepad and a decoder for morse, binary and numbers. Visitors find five hidden keys to unlock songs; after the fifth the whole screen crashes into a terminal that asks to recover lost files, and a sixth song glitches into view while the title flickers between five and six. A hidden message thread with doron that texts back in plain text, sometimes goes quiet, and sends cryptic messages as you progress, and a wallpaper app changes the machine's background. A badge on the songs app shows when a new song has been unlocked, and in full screen the now-playing bar and sound controls stay on screen. Similar to an ARG or puzzle-box album site.">
+<meta name="claude:search" content="Album website for nadir by Doron. Black and white, grainy and quiet, built around the album art of an eye. A flashlight-style hero, a descent gauge, five locked tracks scrapped from the album and a console with a terminal, a memory match game, snake, recycle bin, messages, a notepad and a decoder for morse, binary and numbers. Visitors find five hidden keys to unlock songs; after the fifth the whole screen crashes into a terminal that asks to recover lost files, and a sixth song glitches into view while the title flickers between five and six. A hidden message thread with doron that texts back in plain text, sometimes goes quiet, and sends cryptic messages as you progress, and a wallpaper app changes the machine's background. A badge on the songs app shows when a new song has been unlocked, and in full screen the now-playing bar and sound controls stay on screen. The music tab also has a videos section with his YouTube uploads. Similar to an ARG or puzzle-box album site.">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -458,11 +458,41 @@ body.mfs #fsc button:hover{opacity:1}
 body.mfs #fsc button[aria-pressed=false]{text-decoration:line-through;opacity:.45}
 body.mfs #np{bottom:calc(44px + env(safe-area-inset-bottom,0px));z-index:2000000}
 @media (max-width:520px){body.mfs #fsc label span{display:none}body.mfs #fsc input{width:56px}}
+/* music & videos */
+#mv{display:flex;gap:8px;margin:0 0 28px}
+#mv .btn{padding:11px 34px}
+#mv .btn.on{background:var(--bone);color:#090909}
+#pl-listen{display:flex;flex-direction:column}
+#pl-listen #sa{display:none!important}
+#pl-listen #sp{order:1;margin:0 0 28px}
+#pl-listen #mt{order:2;margin:0 0 4px}
+#pl-listen #ml{order:3}
+.rel{gap:16px;padding:14px 0;grid-template-columns:72px 1fr auto}
+.rel .cv{width:72px}
+.rel .t{font-size:28px}
+@media (max-width:760px){.rel{grid-template-columns:72px 1fr}}
+#vf{border-radius:12px;background:#121212;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.7);margin:0 0 12px}
+#vf iframe{display:block;border:0;width:100%;aspect-ratio:16/9;height:auto}
+#vcap{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:0 0 20px;color:var(--dim);font-size:13px;min-height:1.4em}
+#vcap a{color:var(--bone);text-underline-offset:3px;white-space:nowrap}
+.ve{padding:72px 24px;text-align:center}
+.ve b{display:block;font:italic 300 clamp(32px,5vw,52px)/1 "Cormorant Garamond",serif;margin:0 0 12px}
+.ve p{margin:0 auto;max-width:36ch;color:var(--dim)}
+#pl-watch.fail #vf iframe{display:none}
+#pl-watch.fail #vf::after{content:"the video player couldn't load here. use the button below.";display:block;padding:56px 24px;text-align:center;color:var(--dim)}
+#vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0 0 28px}
+.vc{display:flex;align-items:center;gap:12px;padding:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--bone);text-align:left;font:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.vc:hover,.vc.on{background:rgba(231,227,220,.08);border-color:var(--bone)}
+.vc .vn{font:italic 300 26px/1 "Cormorant Garamond",serif;opacity:.45}
+.vc .vt{flex:1;min-width:0;font-size:13px;line-height:1.3}
+.vc .vp{font-size:11px;opacity:.7}
+.vcta{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 56px}
+@media (max-width:520px){#nav nav .mv{display:none}#mv .btn{flex:1;padding:11px 10px}}
 </style>
 </head>
 <body>
 <div id="boot" role="status"><pre id="bt"></pre><div class="bh">click or press any key to skip</div></div><div id="tr" aria-hidden="true"><div class="tt"></div><div class="ts"></div></div><div id="where" aria-live="polite"><span class="wh">you are here</span><span class="wp"></span><span class="wd"></span></div><div id="grain"></div><canvas id="snow"></canvas><div id="spot"></div>
-<header id="nav"><a class="logo" href="#top">doron</a><nav><a href="#nadir" data-v="nadir">nadir</a><a href="#music" data-v="music">music</a><a href="#merch" data-v="merch">merch</a><a href="#machine">the machine</a></nav><span class="nr"><label class="vl"><span>vol</span><input id="vol" type="range" min="0" max="100" value="100" aria-label="volume"></label><button id="snd" type="button" aria-label="toggle sound effects" aria-pressed="true">sfx on</button><span id="navd">0m</span></span></header>
+<header id="nav"><a class="logo" href="#top">doron</a><nav><a href="#nadir" data-v="nadir">nadir</a><a href="#music" data-v="music">music<span class="mv"> &amp; videos</span></a><a href="#merch" data-v="merch">merch</a><a href="#machine">the machine</a></nav><span class="nr"><label class="vl"><span>vol</span><input id="vol" type="range" min="0" max="100" value="100" aria-label="volume"></label><button id="snd" type="button" aria-label="toggle sound effects" aria-pressed="true">sfx on</button><span id="navd">0m</span></span></header>
 <aside id="gauge" aria-hidden="true"><i id="mk"></i></aside>
 <main id="top">
 <section id="hero">
@@ -487,7 +517,7 @@ body.mfs #np{bottom:calc(44px + env(safe-area-inset-bottom,0px));z-index:2000000
 </section>
 <footer><div class="big">you made it down here.<br>thanks for looking.</div><div id="shelf"></div><button id="rst">reset progress</button></footer>
 </div>
-<section class="s vx" id="v-music"><h2>music.</h2><p class="lead">press play. everything doron has put out is in the player below.</p><div id="sa" role="group" aria-label="Choose a release" hidden></div><div id="sp"><iframe id="spf" title="doron on Spotify" src="https://open.spotify.com/embed/artist/3jFmDCwwvNNgI0EDJbSt9j?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe><div id="spx" hidden><p>the player couldn't load here.</p><a class="btn pri" href="https://open.spotify.com/artist/3jFmDCwwvNNgI0EDJbSt9j" target="_blank" rel="noopener">listen on spotify</a></div></div><div id="ml"></div></section>
+<section class="s vx" id="v-music"><h2>music &amp; videos.</h2><p class="lead">everything doron has put out, in one place. listen, or switch to watch for videos.</p><div id="mv" role="tablist" aria-label="Music or videos"><button class="btn on" type="button" role="tab" id="mvl" aria-selected="true" aria-controls="pl-listen">listen</button><button class="btn" type="button" role="tab" id="mvw" aria-selected="false" aria-controls="pl-watch">watch</button></div><div id="pl-listen" role="tabpanel" aria-labelledby="mvl"><div id="sa" role="group" aria-label="Choose a release" hidden></div><div id="sp"><iframe id="spf" title="doron on Spotify" src="https://open.spotify.com/embed/artist/3jFmDCwwvNNgI0EDJbSt9j?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe><div id="spx" hidden><p>the player couldn't load here.</p><a class="btn pri" href="https://open.spotify.com/artist/3jFmDCwwvNNgI0EDJbSt9j" target="_blank" rel="noopener">listen on spotify</a></div></div><div id="ml"></div></div><div id="pl-watch" role="tabpanel" aria-labelledby="mvw" hidden><div id="vf"></div><p id="vcap"><span id="vct"></span><a id="vlk" href="https://www.youtube.com/@whoisdoron" target="_blank" rel="noopener">open on youtube &#8599;</a></p><div id="vg"></div><div class="vcta"><a class="btn pri" href="https://www.youtube.com/@whoisdoron" target="_blank" rel="noopener">watch on youtube</a><a class="btn" href="https://www.youtube.com/@whoisdoron?sub_confirmation=1" target="_blank" rel="noopener">subscribe</a></div></div></section>
 <section class="s vx" id="v-merch"><h2>merch.</h2><p class="lead">things you can hold. when something drops, it lives here.</p><div class="shop"><a class="btn pri" href="https://elasticstage.com/whoisdoron" target="_blank" rel="noopener">open the store</a><p>the official store lives on elasticStage. checkout happens there, in a new tab.</p></div><div id="mg"></div></section>
 </main>
 <div id="np" hidden><button class="b2 npb" id="npp" type="button" aria-label="pause">❚❚</button><div class="npm"><div class="npr"><span id="npt"></span><span id="npk">0:00 / 0:00</span></div><canvas id="npc" width="440" height="56" aria-label="waveform, click to seek"></canvas></div><button class="b2 npb" id="npd" type="button" aria-label="download this song" title="download" hidden>↓</button><button class="b2 npb" id="nps" type="button" aria-label="stop" title="stop">✕</button></div>
@@ -1130,7 +1160,7 @@ var mg=$("#mg");MERCH.forEach(function(x){var w=d.createElement("div");w.classNa
  w.querySelector(".t").textContent=x.t;w.querySelector(".p").textContent=x.p||"";
  if(x.img)w.querySelector(".im").style.backgroundImage="url("+x.img+")";
  if(x.url)w.appendChild(ln(x.url,"view & buy"));mg.appendChild(w)});
-d.addEventListener("securitypolicyviolation",function(e){if(/frame|child/.test(e.violatedDirective)){var s=$("#sp");s.classList.add("fail");d.querySelectorAll(".rx").forEach(function(x){x.classList.add("fail")});$("#spx").hidden=false}});
+d.addEventListener("securitypolicyviolation",function(e){if(/frame|child/.test(e.violatedDirective)){if(/youtube/i.test(e.blockedURI||"")){var yv=$("#pl-watch");if(yv)yv.classList.add("fail");return}var s=$("#sp");s.classList.add("fail");d.querySelectorAll(".rx").forEach(function(x){x.classList.add("fail")});$("#spx").hidden=false}});
 (function(){var sa=$("#sa"),f=$("#spf"),base="https://open.spotify.com/embed/",tail="?utm_source=generator&theme=0";
  if(!REL.length)return;sa.hidden=false;
  var mt=d.createElement("div");mt.id="mt";mt.setAttribute("role","tablist");mt.setAttribute("aria-label","Release type");sa.parentNode.insertBefore(mt,sa);var cur="album",tb={};
@@ -1177,12 +1207,12 @@ function onIn(e){if(e&&e.repeat)return;if(gate){gate=false;armed=Date.now()+900;
 b.addEventListener('pointerdown',onIn);addEventListener('keydown',onIn);
 if(gate){pre.textContent='press any key to power on';if(bh)bh.textContent='sound on'}else step();
 var W=$("where"),TR=$("tr"),V=d.body,lastV=V.dataset.view;
-var TXT={music:["music","browse and listen to everything"],merch:["merch","the store. checkout is on elasticStage"]};
+var TXT={music:["music & videos","browse, listen and watch everything"],merch:["merch","the store. checkout is on elasticStage"]};
 var SEC=[["hero","the record","move your light, look closer"],["songs","the songs","five scrapped songs, locked. find the keys"],["machine","the machine","solving the puzzle"]];
 function songsSub(){var n=0;try{n=JSON.parse(localStorage.getItem('nadir-keys-v1')||'[]').length}catch(e){}return n>=5?'unlocked. found all the keys':n>0?n+' of 5 unlocked. find the rest of the keys':'five scrapped songs, locked. find the keys'}
 function where(){var v=V.dataset.view,p,s;if(v==="nadir"){var c=SEC[0];SEC.forEach(function(x){var e=$(x[0]);if(e&&e.getBoundingClientRect().top<=innerHeight*.4)c=x});p="nadir / "+c[1];s=c[0]==="songs"?songsSub():c[2]}else{p=TXT[v][0];s=TXT[v][1]}
  W.querySelector(".wp").textContent=p;W.querySelector(".wd").textContent=s}
-var NAMES={nadir:["nadir","the record and the puzzle"],music:["music","listen to everything"],merch:["merch","the store"]};
+var NAMES={nadir:["nadir","the record and the puzzle"],music:["music & videos","listen and watch"],merch:["merch","the store"]};
 function flash(v){if(RMo)return;TR.querySelector(".tt").textContent=NAMES[v][0];TR.querySelector(".ts").textContent=NAMES[v][1];TR.classList.add("on");clearTimeout(flash.t);flash.t=setTimeout(function(){TR.classList.remove("on")},650)}
 addEventListener("hashchange",function(){var v=V.dataset.view;if(v!==lastV){lastV=v;flash(v)}where()});
 addEventListener("scroll",where,{passive:true});addEventListener("resize",where);addEventListener("nadir-keys",where);where()})();
@@ -1384,6 +1414,21 @@ new MutationObserver(syncS).observe(snd,{childList:true,characterData:true,subtr
 var ph=document.createComment("np"),moved=false;
 function place(){var f=bd.classList.contains("mfs");if(f&&!moved){np.parentNode.insertBefore(ph,np);crt.appendChild(np);moved=true;syncS();syncV()}else if(!f&&moved){ph.parentNode.insertBefore(np,ph);ph.parentNode.removeChild(ph);moved=false}}
 new MutationObserver(place).observe(bd,{attributes:true,attributeFilter:["class"]});place();
+})();
+</script>
+<script>
+(function(){
+var VIDEOS=[{id:"0B8Lu-z5x-s",t:"Regular [lyric video]"},{id:"s1k1Ou7wGjY",t:"*Cherry Freestyle [lyric video]"},{id:"Tz4G_dOVk-A",t:"Way Back [lyric video]"},{id:"06Z3i92gZjk",t:"Love Letter [lyric video]"},{id:"mqSjg8HJMhE",t:"Since You [lyric video]"},{id:"4dC_WA1ustw",t:"Whispers (Interlude) [lyric video]"},{id:"eMwVp29KMDQ",t:"Please Don't Go [lyric video]"},{id:"E7c4GnkhPJ0",t:"Van Gogh [lyric video]"},{id:"Fz_hZ7KjgXw",t:"I Thought Wrong [lyric video]"},{id:"VomC7779p2Y",t:"Bet You Never Knew [lyric video]"},{id:"X0wCt04QKoM",t:"Thank You For Your Patience [lyric video]"},{id:"bzzr0jYjRVg",t:"Burnt Out [official video]"},{id:"JWKXF9SeNNI",t:"homesick [official video]"}];
+var d=document,L=d.getElementById("mvl"),W=d.getElementById("mvw"),pl=d.getElementById("pl-listen"),pw=d.getElementById("pl-watch"),vf=d.getElementById("vf"),vg=d.getElementById("vg"),cap=d.getElementById("vcap");
+if(!L||!W||!pl||!pw||!vf)return;
+var cur=0,built=false;
+function load(i,auto){cur=i;var v=VIDEOS[i];vf.innerHTML="";var f=d.createElement("iframe");f.title=v.t||"video";f.src="https://www.youtube.com/embed/"+encodeURIComponent(v.id)+"?rel=0"+(auto?"&autoplay=1":"");f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";vf.appendChild(f);d.getElementById("vct").textContent=v.t||"";d.getElementById("vlk").href="https://youtu.be/"+v.id;vg.querySelectorAll(".vc").forEach(function(c,k){c.classList.toggle("on",k===i)})}
+function build(){if(built)return;built=true;
+ if(!VIDEOS.length){vf.innerHTML='<div class="ve"><b>watch on youtube.</b><p>the music videos and everything else live on the channel.</p></div>';vg.hidden=true;cap.hidden=true;return}
+ VIDEOS.forEach(function(v,i){var b=d.createElement("button");b.type="button";b.className="vc";b.innerHTML='<span class="vn"></span><span class="vt"></span><span class="vp" aria-hidden="true">\u25b6</span>';b.querySelector(".vn").textContent=(i<9?"0":"")+(i+1);b.querySelector(".vt").textContent=v.t||"play video";b.onclick=function(){load(i,true)};vg.appendChild(b)});
+ vg.hidden=VIDEOS.length<2;load(0,false)}
+function show(w){pl.hidden=w;pw.hidden=!w;L.classList.toggle("on",!w);W.classList.toggle("on",w);L.setAttribute("aria-selected",String(!w));W.setAttribute("aria-selected",String(w));if(w)build();else if(built&&VIDEOS.length)load(cur,false)}
+L.onclick=function(){show(false)};W.onclick=function(){show(true)};
 })();
 </script>
 </body>
