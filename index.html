@@ -536,8 +536,8 @@ var T=[
 ["fuck that","ENOUGH","in the terminal, the vault is a locked door that wants a 3-digit code. open the messages app: someone texted at a strange hour, and that time is the code. inside, a tape taps out morse code. the decoder app can read it."],
 ["prettyyy (interlude)","STILL","win the tide pool game by matching every pair. then look in the terminal again: a new folder has washed up. what it says is written backwards."],
 ["gone tomorrow","AFLOAT","play the eel game and reach a score of 8. it spits out numbers. the decoder app can turn numbers into letters (1 is a, 2 is b)."],
-["it’s over now","NADIR","open the recycle bin. the last word of the record is in there as ones and zeros. the decoder app can read it. then read the word backwards."]];
-var AUD=["audio/01-dont-look-down.mp3","audio/02-fuck-that.mp3","audio/03-prettyyy-interlude.mp3","audio/04-gone-tomorrow.mp3","audio/05-its-over-now.mp3"];
+["don’t flinch","NADIR","open the recycle bin. the last word of the record is in there as ones and zeros. the decoder app can read it. then read the word backwards."]];
+var AUD=["audio/01-dont-look-down.mp3","audio/02-fuck-that.mp3","audio/03-prettyyy-interlude.mp3","audio/04-gone-tomorrow.mp3","audio/05-dont-flinch.mp3"];
 var KEYS={},HN=[],TR=[];T.forEach(function(t,i){KEYS[t[1]]=i;HN.push(t[2]);var b=[130.8,146.8,164.8,174.6,196,220][i%6];TR.push({u:AUD[i],n:t[0],sc:[b,b*1.2,b*1.5,b*1.8],bpm:.22+(i%5)*.04})});
 var SK="nadir-keys-v1",got=[];
 try{got=JSON.parse(localStorage.getItem(SK)||"[]")}catch(e){got=[]}
